@@ -26,12 +26,9 @@ hero:
   logo_dark: /assets/img/hith-uk_darkmode.svg
   logo_alt: United Kingdom Hackers in the House logo
   description: Where cyber meets policy. UK security professionals meet the civil servants shaping UK cyber policy.
+  notice: Registration for December 2026 is closed.
   cta:
-    label: Register
-    url: https://forms.gle/5zzJ8CYsAcB7MwmY6
-    external: true
+    label: Get Notified
+    modal_target: "#newsletterModal"
 schedule_intro: "The event runs for most of the work day (with a late start to support travel needs), and afterwards, participants are invited to join us for the unofficial debriefing at a self-funded happy hour. Whether you continue to engage with policymakers and shape policy outcomes after that is up to you!"
-schedule: # Placeholder until timings are confirmed. Replace with the real list when ready.
-  - time: TBD
-    title: Full schedule coming soon
-    description: Timings for check-in, orientation sessions, government briefings and the happy hour will be posted here once confirmed.
+# No schedule was posted before the event. Add a "schedule:" list here and the section will appear on the page.

@@ -33,7 +33,7 @@ This event is aimed at security professionals with real-world operational experi
 
 **Hackers in the House is free.** Your information will only be used to assign you to a relevant briefing, to communicate with you about the event, and for access to government buildings. Participants must be UK-based experienced security professionals with an interest in working with the government to shape positive cyber policy outcomes.
 
-**Sign up to register your interest now via [this link](https://forms.gle/5zzJ8CYsAcB7MwmY6).**
+**Registration for the December 2026 event is closed.** <a href="#newsletterModal" data-bs-toggle="modal">Join our notification list</a> to hear about the next one.
 
 Brought to you by the *real* [@infosecjen](https://twitter.com/infosecjen).
 

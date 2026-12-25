@@ -16,6 +16,7 @@
           {{ nav.upcoming.label }}
         </a>
         <ul class="dropdown-menu navbar-dropdown-hoth">
+          {% assign has_upcoming = false %}
           {% if event_list %}
             {% for event_pair in event_list %}
               {% assign event = event_pair[1] %}
@@ -23,6 +24,7 @@
                 {% assign compare_date = event.end_date | default: event.start_date %}
                 {% assign event_time = compare_date | date: "%s" | plus: 0 %}
                 {% if event_time >= now %}
+                  {% assign has_upcoming = true %}
                   {% assign event_label = event.nav.label | default: event.hero.title %}
                   {% assign event_url = event.nav.url | default: event.url %}
                   <li><a class="dropdown-item" href="{{ event_url }}">{{ event_label }}</a></li>
@@ -30,6 +32,9 @@
               {% endif %}
             {% endfor %}
           {% endif %}
+          {% unless has_upcoming %}
+          <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#newsletterModal" data-analytics-event="newsletter_cta_click" data-analytics-location="upcoming_menu">Hear about the next event</a></li>
+          {% endunless %}
         </ul>
       </li>
       <li class="nav-item dropdown">

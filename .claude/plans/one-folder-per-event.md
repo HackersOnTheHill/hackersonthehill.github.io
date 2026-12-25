@@ -198,7 +198,7 @@ Small edits to the current site. Worth doing whatever happens with the rest.
 ### Task 1.1: Stop advertising the London event that has passed
 **Priority:** High
 **Effort:** a few minutes
-**Status:** Todo
+**Status:** ✅ Completed (2026-12-25)
 **Files:** `_data/events/2026-uk.yml`, `_data/pages/index.yml`, `_includes/navbar.html`
 
 **Description:**
