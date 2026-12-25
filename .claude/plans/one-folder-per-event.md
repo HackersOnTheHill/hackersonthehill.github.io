@@ -212,7 +212,7 @@ Show London as "Last: December 2026", replace its Register button, and put a
 ### Task 1.2: Give every page its own title and address for search engines
 **Priority:** High
 **Effort:** a few minutes
-**Status:** Todo
+**Status:** ✅ Completed (2026-12-25)
 **Files:** `_includes/head.html`, `assets/img/`
 
 **Description:**

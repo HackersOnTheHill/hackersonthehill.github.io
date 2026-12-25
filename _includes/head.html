@@ -2,17 +2,32 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Hackers on the Hill | Connecting cybersecurity researchers with policymakers</title>
-  <meta content="Hackers on the Hill | Where technical truth meets policy power" name="title" property="og:title">
-  <meta content="Hackers on the Hill puts hackers and policymakers in the same room to talk about cyber policy. An all-volunteer initiative from I Am The Cavalry since 2017, now global." name="description" property="og:description">
+  {% comment %} Each page gets its own title, address and summary, so search engines can tell pages apart. {% endcomment %}
+  {% assign event = site.data.events[page.event_key] %}
+  {% assign default_summary = "Hackers on the Hill puts hackers and policymakers in the same room to talk about cyber policy. An all-volunteer initiative from I Am The Cavalry since 2017, now global." %}
+  {% assign page_summary = page.description | default: event.hero.description | default: default_summary %}
+  {% assign page_address = page.url | absolute_url %}
+  {% if page.url == "/" %}
+    {% assign page_title = "Hackers on the Hill | Connecting cybersecurity researchers with policymakers" %}
+    {% assign share_title = "Hackers on the Hill | Where technical truth meets policy power" %}
+  {% else %}
+    {% assign page_title = page.title | default: site.title %}
+    {% unless page_title contains site.title %}
+      {% assign page_title = page_title | append: " | " | append: site.title %}
+    {% endunless %}
+    {% assign share_title = page_title %}
+  {% endif %}
+  <title>{{ page_title | escape }}</title>
+  <meta content="{{ share_title | escape }}" name="title" property="og:title">
+  <meta content="{{ page_summary | escape }}" name="description" property="og:description">
   <meta content="Hackers on the Hill, cybersecurity, research, Congressional, I Am The Cavalry, hackers, cybersecurity research, cyber policy, internet of things, privacy, ransomware, vulnerability disclosure, encryption, artificial intelligence, critical infrastructure protection, supply chain security" name="keywords">
   <meta content="Hackers on the Hill" name="site_name" property="og:site_name">
-  <meta content="https://hackersonthehill.org" name="url" property="og:url">
-  <link rel="canonical" href="https://hackersonthehill.org/">
+  <meta content="{{ page_address }}" name="url" property="og:url">
+  <link rel="canonical" href="{{ page_address }}">
   <meta content="Hackers on the Hill" name="author">
   <meta content="Hackers on the Hill" name="publisher">
   <meta content="EN" name="language">
-  <meta content="https://hackersonthehill.com/assets/img/hoth-card-222222.png" name="image" property="og:image">
+  <meta content="{{ "/assets/img/hoth-card.png" | absolute_url }}" name="image" property="og:image">
   
   <script type="application/ld+json">
     {
@@ -26,28 +41,6 @@
         "https://www.instagram.com/hillhackers",
         "https://www.linkedin.com/company/hackers-on-the-hill"
       ]
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      "name": "Hackers on the Hill — Colorado 2026",
-      "startDate": "2026-02-10",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": {
-        "@type": "Place",
-        "name": "Denver, Colorado, USA"
-      },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Hackers on the Hill",
-        "url": "https://hackersonthehill.org/"
-      },
-      "url": "https://hackersonthehill.org/",
-      "description": "Hackers on the Hill brings cybersecurity researchers and policymakers together for candid, technical policy conversations.",
-      "image": "https://hackersonthehill.org/assets/img/hoth-card-222222.png"
     }
   </script>
 
