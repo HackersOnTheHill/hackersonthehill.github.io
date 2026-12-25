@@ -6,6 +6,16 @@ region: uk
 event_key: 2026-uk
 ---
 
+## How It Went
+
+<img src="/assets/img/uk-2026-group.jpg" alt="About 40 Hackers in the House participants, smiling and waving on the steps of a stone building at dusk" class="img-fluid rounded mb-4" width="1600" height="1200" loading="lazy">
+
+Yet another successful Hackers in the House on a sunny London day.
+
+Thanks to Jen Ellis MBE and all the volunteers who organised the civilian participants, and to Katharina Sommer for briefing us on cyber policy in the AI era. A huge thanks to DCMS, especially Edward Venmore-Rowland, Kevin Lowrie, Dr. Anjuli R. K. Shere and Leena Hardy, and to all the UK Government people who welcomed us. See you next time!
+
+[See the post on LinkedIn](https://www.linkedin.com/posts/hackers-on-the-hill_yet-another-successful-hackers-in-the-house-activity-7537219983630598144-gSa6)
+
 ## About This Event
 
 "Hackers in the House" is a UK edition of the well-established US-based "Hackers on the Hill", which has been forging greater collaboration between US policymakers and cybersecurity professionals for the past nine years. Hackers in the House will give UK security professionals a similar opportunity to meet policymakers and help inform and influence potential UK cyber policy development.
