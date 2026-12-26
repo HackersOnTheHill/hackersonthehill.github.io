@@ -18,6 +18,7 @@ This backlog tracks planned improvements, enhancements, and technical debt for h
 
 ## 🎯 CURRENT SPRINT (Ready to Implement)
 
+**Active:** [One permanent folder per event](./../.claude/plans/one-folder-per-event.md) — infrastructure sprint in four stages, launch-by 2027-01-31
 **Active:** [US/DC 2026 Event Launch](./../.claude/plans/us-dc-2026-launch.md) — 3 tasks, content sprint, launch-by 2026-04-25 ✅
 **Active:** [Cyber Policy Shark Tank Reference Page](./../.claude/plans/shark-tank-page.md) — 2 tasks, content sprint, launch-by 2026-04-25
 

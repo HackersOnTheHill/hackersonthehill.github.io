@@ -12,6 +12,18 @@ event_cards_static:
     icon_class: fa-solid fa-lightbulb
     aria_label: Suggest a location for Hackers on the Hill
 event_cards_recent:
+  - title: United Kingdom
+    location: London
+    detail: Westminster
+    date_label: "Last: December 2026"
+    date_type: last
+    badge: Visit Page
+    badge_class: ""
+    href: /uk/
+    logo_light: /assets/img/hith-uk_lightmode.svg
+    logo_dark: /assets/img/hith-uk_darkmode.svg
+    logo_alt: United Kingdom Hackers in the House logo
+    aria_label: View the most recent Hackers in the House UK event
   - title: United States
     location: Washington, DC
     detail: US Capitol

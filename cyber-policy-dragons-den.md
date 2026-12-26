@@ -2,6 +2,7 @@
 title: Cyber Policy Dragons' Den
 layout: briefing
 permalink: /cyber-policy-dragons-den/
+description: Pitch your policy idea. Walk home with a Dragon on your side.
 ---
 
 <section class="briefing-hero">

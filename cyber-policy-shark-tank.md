@@ -2,6 +2,7 @@
 title: Cyber Policy Shark Tank
 layout: briefing
 permalink: /cyber-policy-shark-tank/
+description: Pitch your policy idea. Defend it to the people who can make it happen.
 ---
 
 <section class="briefing-hero">
