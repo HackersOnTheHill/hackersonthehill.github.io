@@ -42,8 +42,7 @@ right now it isn't.
 - The January 2025 DC event never had its own page. The 2025 copy of the site
   reuses the 2024 schedule.
 - The site's own history starts in December 2019. The maintainer's public tweets
-  fill in three earlier DC tours, one of which (October 2017) the site never
-  mentions.
+  fill in earlier DC tours, one of which (October 2017) the site never mentions.
 
 **Hosting**
 
@@ -136,6 +135,7 @@ A trial version was built in a temporary folder. Nothing on the site changed.
 | DC, January 2017 | 2017-01-13 | public tweets | none | `/us/dc/2017/` |
 | DC, October 2017 (BSides DC) | 2017-10-06 | public tweets | none | `/us/dc/2017-bsides-dc/` |
 | DC 2018 | 2018-01-19 | public tweets | none | `/us/dc/2018/` |
+| DC 2019 | to confirm, probably January | the maintainer; a public tweet from 2019-01-11 says it was going ahead | none | `/us/dc/2019/` |
 | DC 2020 | 2020-01-30 | branch `2020` | `/archives/us-2020/`, `2020.` | `/us/dc/2020/` |
 | DC 2022 | 2022-03-23 | branch `2022` | `/archives/us-2022/`, `2022.` | `/us/dc/2022/` |
 | DC 2023 | 2023-01-19 | branch `2023` | `/archives/us-2023/`, `2023.` | `/us/dc/2023/` |
@@ -179,7 +179,9 @@ Canada series page, not its own event page.
 | Friday, January 13, 2017 | A Capitol tour led by a Congressional staffer, before ShmooCon. Two photos |
 | Friday, October 6, 2017, 2:30 PM | A Capitol tour alongside BSides DC, with Nick Leiserson. Listed by the Atlantic Council |
 | Friday, January 19, 2018, 8:30 AM | A Capitol tour before ShmooCon, led by staff of Rep. Jim Langevin. Two photos, one of the group |
-| 2019 | No event found. One was discussed in January, with no sign it happened. The old site called 2020 the fourth and 2022 the fifth, which fits |
+| January 2019 | A third Capitol tour, confirmed by the maintainer. A tweet on January 11 says it was "gonna happen". ShmooCon ran January 18 to 20. The day still needs confirming |
+
+A HackerOne tour of the Capitol on March 23, 2018 was private, so it isn't listed.
 
 Use only photos the maintainer took or posted as their own. Several good ones
 were posted by attendees and need their permission. Ask the maintainer before
@@ -249,7 +251,7 @@ events and an optional second button.
 
 ### Task 2.2: Move the four 2026 events
 **Priority:** High
-**Status:** Built. Redirects still to be checked on the Netlify preview
+**Status:** ✅ Completed (2026-12-26)
 **Files:** `uk/`, `ca/`, `nl/`, `us/`, `us/dc/`, `us/co/`, `_redirects`, `_config.yml`
 
 **Description:**
@@ -281,7 +283,7 @@ midnight. The menus and the list of events are always right.
 
 ### Task 2.4: Safety check and sitemap
 **Priority:** Medium
-**Status:** Built. Still to be checked on the Netlify preview
+**Status:** ✅ Completed (2026-12-26)
 **Files:** `_plugins/check.rb`, `sitemap.xml`, `_config.yml`
 
 **Description:**
@@ -301,13 +303,13 @@ between them.
 
 ### Task 3.1: Bring the older events into the new format
 **Priority:** Medium
-**Effort:** under 30 minutes for all twelve pages
+**Effort:** under 30 minutes for all thirteen pages
 **Status:** Todo
 **Files:** `uk/2024/`, `uk/2025/`, `ca/2025/`, `us/dc/2017/` to `us/dc/2025-critical-effect/`, `_redirects`
 
 **Description:**
 Copy each page's wording as it was, dropping only leftover sample text, dead
-sign-up forms and Twitter widgets. Write short pages for the three early tours and
+sign-up forms and Twitter widgets. Write short pages for the four early tours and
 DC 2025. Order: London, Ottawa, DC. After each place,
 redirect its `/archives/...` addresses and remove them from `_data/archives.yml`.
 
@@ -341,7 +343,7 @@ has to edit them again.
 **Priority:** Medium
 **Effort:** a few minutes
 **Status:** Todo
-**Files:** `_data/events/`, `_data/archives.yml`, `_data/regions.yml`, `archives/`, `_layouts/archive.html`, `_layouts/region-redirect.html`, `_includes/archive-banner.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`
+**Files:** `_data/events/`, `_data/archives.yml`, `_data/regions.yml`, `archives/`, `_layouts/archive.html`, `_layouts/region-redirect.html`, `_includes/archive-banner.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`, `docs/templates/`
 
 **Description:**
 Delete the old files once nothing uses them. Propose a separate list of unused
@@ -354,7 +356,7 @@ before any are deleted.
 ### Task 4.2: One-page editing guide
 **Priority:** High
 **Effort:** a few minutes
-**Status:** Todo
+**Status:** Written. Still to be tried by another editor
 **Files:** `EDITING.md`, `README.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.claude/skills/sprint-plan/`
 
 **Description:**
@@ -407,3 +409,5 @@ Not part of this plan:
   place pages from day one, linking to their current archives until Stage 3.
   Folders switched to two-letter codes (`uk`, `ca`, `nl`, `us/dc`, `us/co`) at the
   maintainer's request.
+- 2026-12-26: Stage 2 live. Editing guide written ahead of Stage 3. Added the 2019
+  tour, and left out a private 2018 one, after the maintainer's answers.
