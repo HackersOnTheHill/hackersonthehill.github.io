@@ -41,7 +41,7 @@ Write for that audience:
   ("what finished looks like", "new work being quietly added", "a
   change that breaks something that used to work").
 - **"I don't know" is a prompt to explain, not a blocker.** If a user
-  doesn't know what `_data/events/*.yml` is or what "the nav" means,
+  doesn't know what `_redirects` is or what "the nav" means,
   offer a short answer and keep going. Default to a sensible guess
   rather than bouncing the question back.
 - **Code comments only when a non-developer reader would benefit** —
@@ -61,11 +61,11 @@ Most edits here are one of two shapes:
   banner, archive). Usually driven by a local event organizer who owns
   the content but isn't a web developer. Each event is one page of ordinary
   text in a folder for its place and year, such as `uk/2026/index.md` or
-  `us/dc/2026/index.md`. Places use two-letter codes, in lowercase. To add
-  one, copy `_templates/event.md`; photos go in the same folder. The menus,
-  homepage cards and place pages (such as `uk/index.md`) build themselves from
-  those folders. `_data/events/` is no longer used. Older events still listed
-  in `_data/archives.yml` haven't moved into folders yet.
+  `us/dc/2026/index.md`. Places use two-letter codes, in lowercase. `EDITING.md`
+  has the steps for changing a page and adding an event, photo or place. The
+  menus, homepage cards and place pages (such as `uk/index.md`) build
+  themselves from those folders. `_data/events/` is no longer used. Older
+  events still listed in `_data/archives.yml` haven't moved into folders yet.
 - **Infrastructure** — site-wide structure, layouts, CSS, JS, data
   model, analytics, build. Usually driven by the maintainer. Touches
   `_layouts/`, `_includes/`, `assets/`, `_config.yml`, `docs/`,
@@ -79,10 +79,11 @@ linked from `docs/BACKLOG.md`.
 
 ## Dev environment
 
-Preferred: `docker-compose up` → http://localhost:4000 (Jekyll image).
-Never install Ruby locally. If Docker isn't available (e.g., mobile /
-web Claude Code), the sprint-plan skill surfaces that explicitly and
-asks how the user wants to proceed — don't silently skip preview steps.
+Everyone can preview a change by opening a pull request: Netlify comments
+with a preview link. `docker-compose up` → http://localhost:4000 also works
+for anyone who has their own `docker-compose.yml`, which is deliberately not
+in the repo. Never install Ruby on someone's computer. If you can't preview
+a change, say so — don't silently skip it.
 
 ## Commit policy
 

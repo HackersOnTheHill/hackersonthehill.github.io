@@ -36,6 +36,8 @@ exclude:
 - Gemfile
 - Gemfile.lock
 - README.md
+- EDITING.md
+- CLAUDE.md
 - LICENSE
 - docs
 defaults:
