@@ -2505,3 +2505,46 @@ button.location-card {
 .sender-form-field {
     text-align: center;
 }
+
+/*--------------------------------------------------------------
+# Event folders: upcoming or past
+--------------------------------------------------------------*/
+/* main.js adds "is-past" once an event's last day has gone by. */
+.is-past .when-upcoming,
+.is-past.when-upcoming,
+[data-event-date]:not(.is-past) .when-past,
+[data-event-date].when-past:not(.is-past) {
+  display: none !important;
+}
+
+.event-about-content img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+
+/* The Archive menu lists every event, so let it scroll on short screens. */
+.navbar .dropdown-menu {
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.navbar a.dropdown-item.menu-event {
+  padding-left: 32px;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse.show {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+
+  .navbar-collapse.show .dropdown-menu {
+    max-height: none;
+  }
+
+  .navbar-collapse.show .dropdown-menu .dropdown-item.menu-event {
+    padding-left: 48px;
+  }
+}

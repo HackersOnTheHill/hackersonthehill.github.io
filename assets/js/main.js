@@ -360,3 +360,13 @@
     }
   });
 })();
+
+/* Mark events whose last day has gone by, using the visitor's own calendar.
+   The page then shows "Last" instead of "Next" without the site being rebuilt. */
+(() => {
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  document.querySelectorAll('[data-event-date]').forEach((el) => {
+    el.classList.toggle('is-past', el.dataset.eventDate < today);
+  });
+})();

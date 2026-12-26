@@ -145,7 +145,7 @@ description: Pitch your policy idea. Defend it to the people who can make it hap
         <ul class="briefing-bullets">
           <li><strong>Washington, DC, January 2025</strong> The first ever Cyber Policy Shark Tank was held at Hackers on the Hill, with five innovators pitching five experienced Sharks. The ideas were bold and innovative, with the Sharks providing helpful and candid feedback. The presentations sparked further collaboration between public policymakers and the cybersecurity researcher community.</li>
           <li><strong>Washington, DC, June 2025</strong> The Shark Tank returned as the closing session of <a href="/archives/us-2025-critical-effect/">Hackers on the Hill at Critical Effect 2025</a>.</li>
-          <li><strong>Washington, DC, June 2026</strong> The Shark Tank returned as the closing session of <a href="https://securityandtechnology.org/event/critical-effect-2026/" target="_blank" rel="noopener">Critical Effect 2026</a> (June 17-18). <a href="/archives/us-2026/">See the archive for Hackers on the Hill DC 2026.</a></li>
+          <li><strong>Washington, DC, June 2026</strong> The Shark Tank returned as the closing session of <a href="https://securityandtechnology.org/event/critical-effect-2026/" target="_blank" rel="noopener">Critical Effect 2026</a> (June 17-18). <a href="/us/dc/2026/">See Hackers on the Hill DC 2026.</a></li>
         </ul>
       </div>
     </div>

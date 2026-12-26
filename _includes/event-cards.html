@@ -1,55 +1,51 @@
-{% assign static_cards = include.static_cards %}
-{% assign recent_cards = include.recent_cards %}
-{% assign now = site.time | date: "%s" | plus: 0 %}
-{% assign event_list = site.data.events %}
-{% assign has_dynamic_cards = false %}
-{% assign has_recent_cards = false %}
-{% assign has_static_cards = false %}
-
-{% if static_cards and static_cards.size > 0 %}
-  {% assign has_static_cards = true %}
-{% endif %}
-{% if recent_cards and recent_cards.size > 0 %}
-  {% assign has_recent_cards = true %}
-{% endif %}
-
-{% if event_list %}
-  {% for event_pair in event_list %}
-    {% assign event = event_pair[1] %}
-    {% if event.status == "published" and event.show_on_index != false and event.start_date and event.card %}
-      {% assign compare_date = event.end_date | default: event.start_date %}
-      {% assign event_time = compare_date | date: "%s" | plus: 0 %}
-      {% if event_time >= now %}
-        {% assign has_dynamic_cards = true %}
-        {% break %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-{% endif %}
-
-{% if has_dynamic_cards or has_recent_cards or has_static_cards %}
+{%- comment -%}
+  One card per place, built from the event folders: the next event if there is one, otherwise the last.
+  Coming events are first, soonest first. Then past events, newest first.
+{%- endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign coming = "" | split: "" -%}
+{%- assign past = "" | split: "" -%}
+{%- assign all_series = site.pages | where: "layout", "series" -%}
+{%- for series in all_series -%}
+  {%- include series-events.html url=series.url only_here=true -%}
+  {%- assign next_event = nil -%}
+  {%- for event in series_events -%}
+    {%- assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" -%}
+    {%- if last_day >= today -%}{%- assign next_event = event -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if next_event -%}
+    {%- assign coming = coming | push: next_event -%}
+  {%- elsif series_events.size > 0 -%}
+    {%- assign past = past | push: series_events[0] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign coming = coming | sort: "date" -%}
+{%- assign past = past | sort: "date" | reverse -%}
+{%- assign card_events = coming | concat: past -%}
 <div class="row justify-content-center">
-  {% if event_list %}
-    {% for event_pair in event_list %}
-      {% assign event = event_pair[1] %}
-      {% if event.status == "published" and event.show_on_index != false and event.start_date and event.card %}
-        {% assign compare_date = event.end_date | default: event.start_date %}
-        {% assign event_time = compare_date | date: "%s" | plus: 0 %}
-        {% if event_time >= now %}
-          {% include event-card.html card=event.card event=event %}
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-  {% if has_recent_cards %}
-    {% for card in recent_cards %}
-      {% include event-card.html card=card %}
-    {% endfor %}
-  {% endif %}
-  {% if has_static_cards %}
-    {% for card in static_cards %}
-      {% include event-card.html card=card %}
-    {% endfor %}
-  {% endif %}
+  {% for event in card_events %}
+  {%- include event-home.html event=event -%}
+  {%- assign series = site.pages | where: "url", event_home | first -%}
+  {%- assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" -%}
+  <div class="col-12 col-md-4 mb-4{% if last_day < today %} is-past{% endif %}" data-event-date="{{ last_day }}">
+    <a href="{{ event.url }}" class="location-card">
+      <div class="card-logo">
+        <img class="event-logo logo-light" src="{{ series.logo }}" alt="{{ series.title }} logo" loading="lazy">
+        <img class="event-logo logo-dark" src="{{ series.logo_dark | default: series.logo }}" alt="{{ series.title }} logo" loading="lazy">
+      </div>
+      <div class="card-body text-center">
+        <h3 class="card-title">{{ series.place }}</h3>
+        <p class="card-location">{{ series.city }}</p>
+        <p class="card-detail">{{ series.detail }}</p>
+        <p class="card-date-next when-upcoming">Next: {{ event.date | date: "%B %-d, %Y" }}</p>
+        <p class="card-date-last when-past">Last: {{ event.date | date: "%B %Y" }}</p>
+        <span class="button priority card-badge when-upcoming">{% if event.register %}Register{% else %}See the Event{% endif %}</span>
+        <span class="button card-badge when-past">See the Event</span>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+  {% for card in include.static_cards %}
+    {% include event-card.html card=card %}
+  {% endfor %}
 </div>
-{% endif %}

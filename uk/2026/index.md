@@ -1,14 +1,14 @@
 ---
 layout: event
 title: Hackers in the House
-permalink: /uk/
-region: uk
-event_key: 2026-uk
+date: 2026-12-11
+summary: Where cyber meets policy. UK security professionals meet the civil servants shaping UK cyber policy.
+notice: Registration for December 2026 is closed.
 ---
 
 ## How It Went
 
-<img src="/assets/img/uk-2026-group.jpg" alt="About 40 Hackers in the House participants, smiling and waving on the steps of a stone building at dusk" class="img-fluid rounded mb-4" width="1600" height="1200" loading="lazy">
+![About 40 Hackers in the House participants, smiling and waving on the steps of a stone building at dusk](group.jpg)
 
 Yet another successful Hackers in the House on a sunny London day.
 
@@ -23,6 +23,8 @@ Thanks to Jen Ellis MBE and all the volunteers who organised the civilian partic
 Attendees will participate in briefings with civil servants who are working directly on developing cyber policy across the UK government. These are non-partisan professionals working for the UK government departments that set or influence policy relating to cybersecurity. If you are a cyber security researcher and/or practitioner, get involved, share your experience, and have your say!
 
 Hackers in the House has worked collaboratively with the Department for Digital, Culture, Media and Sport (DCMS), and various other UK government departments to organise briefings for our security community participants. They are keen to meet with experienced security professionals to better understand and navigate the complexities and realities of real world cybersecurity challenges.
+
+The event runs for most of the work day (with a late start to support travel needs), and afterwards, participants are invited to join us for the unofficial debriefing at a self-funded happy hour. Whether you continue to engage with policymakers and shape policy outcomes after that is up to you!
 
 ## Topics
 
@@ -43,7 +45,7 @@ This event is aimed at security professionals with real-world operational experi
 
 **Hackers in the House is free.** Your information will only be used to assign you to a relevant briefing, to communicate with you about the event, and for access to government buildings. Participants must be UK-based experienced security professionals with an interest in working with the government to shape positive cyber policy outcomes.
 
-**Registration for the December 2026 event is closed.** <a href="#newsletterModal" data-bs-toggle="modal">Join our notification list</a> to hear about the next one.
+**Registration for the December 2026 event is closed.** [Join our notification list](#newsletterModal) to hear about the next one.
 
 Brought to you by the *real* [@infosecjen](https://twitter.com/infosecjen).
 

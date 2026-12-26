@@ -28,6 +28,8 @@ social:
   links:
   - https://hackersonthehill.org
 permalink: pretty
+include:
+- _redirects
 plugins:
 - jekyll-seo-tag
 exclude:

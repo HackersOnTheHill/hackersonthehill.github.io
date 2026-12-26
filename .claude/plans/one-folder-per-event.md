@@ -59,14 +59,18 @@ uk/
   2024/index.md       one event
   2025/index.md
   2026/index.md       photos for an event go in its folder
-us/   canada/   netherlands/   colorado/
+ca/   nl/             other countries, by two-letter code
+us/
+  index.md            every US event, in both places below
+  dc/2026/index.md
+  co/2026/index.md
 _templates/           starter event page and starter series page
 ```
 
 **The folder path is the web address.** `uk/2025/` is
-`hackersonthehill.org/uk/2025/`. This drops the `events/` folder from the first
-sketch, because `/us/`, `/uk/`, `/canada/`, `/netherlands/` and `/colorado/`
-already exist and can stay exactly as they are.
+`hackersonthehill.org/uk/2025/`. Countries use two-letter codes, in lowercase, and
+US places sit inside `us/`. `/uk/` and `/us/` keep their addresses. `/canada/`,
+`/netherlands/` and `/colorado/` redirect to the new ones.
 
 An event page looks like this:
 
@@ -129,22 +133,22 @@ A trial version was built in a temporary folder. Nothing on the site changed.
 
 | Event | Date | Content comes from | Old addresses | New address |
 |---|---|---|---|---|
-| DC, January 2017 | 2017-01-13 | public tweets | none | `/us/2017/` |
-| DC, October 2017 (BSides DC) | 2017-10-06 | public tweets | none | `/us/2017-bsides-dc/` |
-| DC 2018 | 2018-01-19 | public tweets | none | `/us/2018/` |
-| DC 2020 | 2020-01-30 | branch `2020` | `/archives/us-2020/`, `2020.` | `/us/2020/` |
-| DC 2022 | 2022-03-23 | branch `2022` | `/archives/us-2022/`, `2022.` | `/us/2022/` |
-| DC 2023 | 2023-01-19 | branch `2023` | `/archives/us-2023/`, `2023.` | `/us/2023/` |
-| DC 2024 | 2024-01-11 | branch `2024` | `/archives/us-2024/`, `2024.` | `/us/2024/` |
-| DC 2025 | 2025-01-09 | **no page existed** | `/archives/us-2025/`, `us-2025.` | `/us/2025/` |
-| Critical Effect 2025 | 2025-06-12 to 13 | branch `US-2025` (page says 2024 by mistake) | `/archives/us-2025-critical-effect/`, `us-2025./critical-effect` | `/us/2025-critical-effect/` |
-| DC 2026 | 2026-06-16 | main branch | `/us-2026/`, `/archives/us-2026/`, `us-2026.` | `/us/2026/` |
+| DC, January 2017 | 2017-01-13 | public tweets | none | `/us/dc/2017/` |
+| DC, October 2017 (BSides DC) | 2017-10-06 | public tweets | none | `/us/dc/2017-bsides-dc/` |
+| DC 2018 | 2018-01-19 | public tweets | none | `/us/dc/2018/` |
+| DC 2020 | 2020-01-30 | branch `2020` | `/archives/us-2020/`, `2020.` | `/us/dc/2020/` |
+| DC 2022 | 2022-03-23 | branch `2022` | `/archives/us-2022/`, `2022.` | `/us/dc/2022/` |
+| DC 2023 | 2023-01-19 | branch `2023` | `/archives/us-2023/`, `2023.` | `/us/dc/2023/` |
+| DC 2024 | 2024-01-11 | branch `2024` | `/archives/us-2024/`, `2024.` | `/us/dc/2024/` |
+| DC 2025 | 2025-01-09 | **no page existed** | `/archives/us-2025/`, `us-2025.` | `/us/dc/2025/` |
+| Critical Effect 2025 | 2025-06-12 to 13 | branch `US-2025` (page says 2024 by mistake) | `/archives/us-2025-critical-effect/`, `us-2025./critical-effect` | `/us/dc/2025-critical-effect/` |
+| DC 2026 | 2026-06-16 | main branch | `/us-2026/`, `/archives/us-2026/`, `us-2026.` | `/us/dc/2026/` |
 | London 2024 | 2024-12-13 | branch `uk-2024` | `/archives/uk-2024/`, `uk-2024.` | `/uk/2024/` |
 | London 2025 | 2025-12-12 | branch `uk-2025` | `/archives/uk-2025/`, `uk-2025.` | `/uk/2025/` |
 | London 2026 | 2026-12-11 | main branch | `/uk/` (becomes the series page) | `/uk/2026/` |
-| Ottawa 2025 | 2025-11-20 to 21 | branch `ca-2025` | `/archives/ca-2025/`, `ca-2025.` | `/canada/2025/` |
-| Den Haag 2026 | 2026-05-08 | main branch | `/netherlands/` (becomes the series page), `/archives/nl-2026/`, `nl-2026.` | `/netherlands/2026/` |
-| Colorado 2026 | 2026-02-10 | main branch | `/colorado-2026/` | `/colorado/2026/` |
+| Ottawa 2025 | 2025-11-20 to 21 | branch `ca-2025` | `/archives/ca-2025/`, `ca-2025.` | `/ca/2025/` |
+| Den Haag 2026 | 2026-05-08 | main branch | `/netherlands/`, `/archives/nl-2026/`, `nl-2026.` | `/nl/2026/` |
+| Colorado 2026 | 2026-02-10 | main branch | `/colorado-2026/` | `/us/co/2026/` |
 
 Names ending in a dot are short for `<name>.hackersonthehill.org`.
 
@@ -233,7 +237,7 @@ in one step. The old archive links keep working throughout.
 ### Task 2.1: Event page and series page layouts
 **Priority:** High
 **Effort:** under 30 minutes for Stage 2 as a whole
-**Status:** Todo
+**Status:** ✅ Completed (2026-12-26)
 **Files:** `_layouts/event.html`, `_layouts/series.html`, `_templates/`
 
 **Description:**
@@ -245,21 +249,22 @@ events and an optional second button.
 
 ### Task 2.2: Move the four 2026 events
 **Priority:** High
-**Status:** Todo
-**Files:** `us/`, `uk/`, `canada/`, `netherlands/`, `colorado/`, `_redirects`, `_config.yml`
+**Status:** Built. Redirects still to be checked on the Netlify preview
+**Files:** `uk/`, `ca/`, `nl/`, `us/`, `us/dc/`, `us/co/`, `_redirects`, `_config.yml`
 
 **Description:**
-Create the five series pages and convert the four 2026 events. Canada's series
+Create the series pages and convert the four 2026 events. Canada's series
 page links to the existing Ottawa 2025 archive until Stage 3. Redirect
-`/us-2026/`, `/colorado-2026/`, `/archives/us-2026/` and `/archives/nl-2026/`.
+`/canada/`, `/netherlands/`, `/colorado/`, `/us-2026/`, `/colorado-2026/`,
+`/archives/us-2026/` and `/archives/nl-2026/`.
 
 **Verification:**
 - The wording on each page matches the original.
-- All four old addresses land on the right event in the Netlify preview.
+- All seven old addresses land on the right page in the Netlify preview.
 
 ### Task 2.3: Menus and homepage cards that build themselves
 **Priority:** High
-**Status:** Todo
+**Status:** ✅ Completed (2026-12-26)
 **Files:** `_includes/event-cards.html`, `_includes/navbar.html`, `assets/js/main.js`, `assets/css/main.css`
 
 **Description:**
@@ -270,9 +275,13 @@ place. Links to archives that haven't moved yet stay in the menu.
 - Setting the browser's date before and after an event changes its label.
 - The menus work by keyboard and on a phone.
 
+**Good to know:** if one place has two events coming up, its homepage card and
+"Next" button move on to the second one at the next change to the site, not at
+midnight. The menus and the list of events are always right.
+
 ### Task 2.4: Safety check and sitemap
 **Priority:** Medium
-**Status:** Todo
+**Status:** Built. Still to be checked on the Netlify preview
 **Files:** `_plugins/check.rb`, `sitemap.xml`, `_config.yml`
 
 **Description:**
@@ -294,7 +303,7 @@ between them.
 **Priority:** Medium
 **Effort:** under 30 minutes for all twelve pages
 **Status:** Todo
-**Files:** `uk/2024/`, `uk/2025/`, `canada/2025/`, `us/2017/` to `us/2025-critical-effect/`, `_redirects`
+**Files:** `uk/2024/`, `uk/2025/`, `ca/2025/`, `us/dc/2017/` to `us/dc/2025-critical-effect/`, `_redirects`
 
 **Description:**
 Copy each page's wording as it was, dropping only leftover sample text, dead
@@ -324,7 +333,7 @@ has to edit them again.
 **Verification:**
 - `uk-2024.hackersonthehill.org/uk` lands on `/uk/2024/`.
 - `us-2025.hackersonthehill.org/critical-effect` lands on
-  `/us/2025-critical-effect/`.
+  `/us/dc/2025-critical-effect/`.
 
 ### Stage 4: Tidy up
 
@@ -332,7 +341,7 @@ has to edit them again.
 **Priority:** Medium
 **Effort:** a few minutes
 **Status:** Todo
-**Files:** `_data/events/`, `_data/archives.yml`, `_data/regions.yml`, `archives/`, `_layouts/archive.html`, `_layouts/region-redirect.html`, `_includes/archive-banner.html`
+**Files:** `_data/events/`, `_data/archives.yml`, `_data/regions.yml`, `archives/`, `_layouts/archive.html`, `_layouts/region-redirect.html`, `_includes/archive-banner.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`
 
 **Description:**
 Delete the old files once nothing uses them. Propose a separate list of unused
@@ -394,3 +403,7 @@ Not part of this plan:
 - 2026-12-24: Plan drafted.
 - 2026-12-25: Added the 2017 and 2018 tours and the maintainer's answers. Approved;
   Stage 1 started.
+- 2026-12-26: Stage 1 live. Stage 2 built: the older events are listed on the new
+  place pages from day one, linking to their current archives until Stage 3.
+  Folders switched to two-letter codes (`uk`, `ca`, `nl`, `us/dc`, `us/co`) at the
+  maintainer's request.

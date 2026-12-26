@@ -1,0 +1,13 @@
+{%- comment -%} Writes the date in full: "December 11, 2026", "June 12-13, 2025" or "June 30 - July 1, 2027". {%- endcomment -%}
+{%- assign e = include.event -%}
+{%- if e.end_date -%}
+  {%- assign start_month = e.date | date: "%B %Y" -%}
+  {%- assign end_month = e.end_date | date: "%B %Y" -%}
+  {%- if start_month == end_month -%}
+{{ e.date | date: "%B %-d" }}–{{ e.end_date | date: "%-d, %Y" }}
+  {%- else -%}
+{{ e.date | date: "%B %-d" }} – {{ e.end_date | date: "%B %-d, %Y" }}
+  {%- endif -%}
+{%- else -%}
+{{ e.date | date: "%B %-d, %Y" }}
+{%- endif -%}

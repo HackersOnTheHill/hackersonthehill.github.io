@@ -1,0 +1,8 @@
+# Old addresses and where they go now: old address, new address, 301 (moved for good).
+/canada/             /ca/                 301
+/netherlands/        /nl/                 301
+/colorado/           /us/co/              301
+/colorado-2026/      /us/co/2026/         301
+/us-2026/            /us/dc/2026/         301
+/archives/us-2026/   /us/dc/2026/         301
+/archives/nl-2026/   /nl/2026/            301

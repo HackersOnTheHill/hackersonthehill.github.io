@@ -1,0 +1,89 @@
+---
+layout: base
+---
+{%- comment -%}
+  The page for one place, such as /uk/ or /us/dc/. It lists every event in that folder by itself.
+  A country with several places, such as /us/, lists the events in all of them.
+{%- endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- include series-events.html url=page.url -%}
+{%- assign next_event = nil -%}
+{%- for event in series_events -%}
+  {%- assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" -%}
+  {%- if last_day >= today -%}{%- assign next_event = event -%}{%- endif -%}
+{%- endfor -%}
+{%- assign intro = content | strip -%}
+
+<section id="hero" class="section-padding-lg event-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-9">
+        <div class="hero-container">
+          <div class="row justify-content-center align-items-center">
+            <div class="col-10 col-sm-6 col-md-5 text-center mb-4 mb-md-0">
+              <img class="img-fluid mb-4 hero-logo logo-light" src="{{ page.logo }}" alt="{{ page.title }} logo">
+              <img class="img-fluid mb-4 hero-logo logo-dark" src="{{ page.logo_dark | default: page.logo }}" alt="{{ page.title }} logo">
+              <h6 class="mt-2">{{ page.city | default: page.place }}</h6>
+            </div>
+            <div class="col-12 col-md-7">
+              <h1 class="mb-3">{{ page.title }}</h1>
+              <p class="mb-4">{{ page.summary }}</p>
+              {% if next_event %}
+              {%- assign last_day = next_event.end_date | default: next_event.date | date: "%Y-%m-%d" -%}
+              <span data-event-date="{{ last_day }}"><a class="button priority me-2 mb-2 when-upcoming" href="{{ next_event.url }}">Next: {{ next_event.date | date: "%B %-d, %Y" }}</a></span>
+              <a class="button mb-2" href="#newsletterModal" role="button" data-bs-toggle="modal">Get Notified</a>
+              {% else %}
+              <button type="button" class="button priority me-2 mb-2" data-bs-toggle="modal" data-bs-target="#newsletterModal">Get Notified</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="civic-line" aria-hidden="true"></div>
+
+{% if intro != "" %}
+<section id="event-about" class="section-padding-md section-bg-primary event-about">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-9 col-xl-8 col-xxl-7 event-about-content">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="schedule" class="section-padding-md section-bg-secondary">
+  <div class="container">
+    <div class="section-header">
+      <h2>Events</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-9 col-xl-8 col-xxl-7">
+        <div class="schedule-list">
+          {% for event in series_events %}
+          {%- assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" -%}
+          <div class="row schedule-item{% if last_day < today %} is-past{% endif %}" data-event-date="{{ last_day }}">
+            <div class="col-4"><time datetime="{{ event.date | date: "%Y-%m-%d" }}">{% include event-dates.html event=event %}</time></div>
+            <div class="col-8">
+              {%- assign year = event.date | date: "%Y" -%}
+              <h5><a href="{{ event.url }}">{{ event.title }}{% unless event.title contains year %} {{ year }}{% endunless %}</a>
+              {%- include event-home.html event=event -%}
+              {%- if event_home != page.url -%}
+              {{ " " }}<span class="track-badge align-middle">{{ event_home | split: "/" | last | upcase }}</span>
+              {%- endif -%}
+              </h5>
+              <span class="track-badge when-upcoming">Upcoming</span>
+              {% if event.summary %}<p>{{ event.summary }}</p>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
