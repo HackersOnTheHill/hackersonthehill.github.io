@@ -3,15 +3,21 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   {% comment %} Each page gets its own title, address and summary, so search engines can tell pages apart. {% endcomment %}
-  {% assign event = site.data.events[page.event_key] %}
   {% assign default_summary = "Hackers on the Hill puts hackers and policymakers in the same room to talk about cyber policy. An all-volunteer initiative from I Am The Cavalry since 2017, now global." %}
-  {% assign page_summary = page.description | default: event.hero.description | default: default_summary %}
+  {% assign page_summary = page.description | default: page.summary | default: default_summary %}
   {% assign page_address = page.url | absolute_url %}
   {% if page.url == "/" %}
     {% assign page_title = "Hackers on the Hill | Connecting cybersecurity researchers with policymakers" %}
     {% assign share_title = "Hackers on the Hill | Where technical truth meets policy power" %}
   {% else %}
     {% assign page_title = page.title | default: site.title %}
+    {% if page.layout == "event" %}
+      {% assign year = page.date | date: "%Y" %}
+      {% unless page_title contains year %}{% assign page_title = page_title | append: " " | append: year %}{% endunless %}
+    {% elsif page.layout == "series" %}
+      {% assign where_it_is = page.city | default: page.place %}
+      {% unless page_title contains page.place %}{% assign page_title = page_title | append: ", " | append: where_it_is %}{% endunless %}
+    {% endif %}
     {% unless page_title contains site.title %}
       {% assign page_title = page_title | append: " | " | append: site.title %}
     {% endunless %}

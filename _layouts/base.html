@@ -16,7 +16,7 @@
     {% include archive-banner.html %}
   {% endif %}
 
-  <main id="main" tabindex="-1"{% if page.layout == "index" or page.layout == "event" %} data-aos="fade-up" data-aos-duration="800"{% endif %}>
+  <main id="main" tabindex="-1"{% if page.layout == "index" or page.layout == "event" or page.layout == "series" %} data-aos="fade-up" data-aos-duration="800"{% endif %}>
     {{ content }}
   </main>
 

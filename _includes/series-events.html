@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sets "series_events": every event in one place, newest first. For a country such as /us/, that includes
+  the events in the places inside it, such as /us/dc/. Add only_here=true to leave those out.
+  Older events that haven't been moved into folders yet come from _data/archives.yml.
+{%- endcomment -%}
+{%- assign series_url = include.url -%}
+{%- assign series_events = "" | split: "" -%}
+{%- assign moved = site.pages | where: "layout", "event" | sort: "date" | reverse -%}
+{%- assign not_moved = site.data.archives.items | sort: "date" | reverse -%}
+{%- assign candidates = moved | concat: not_moved -%}
+{%- for candidate in candidates -%}
+  {%- include event-home.html event=candidate -%}
+  {%- assign home_start = event_home | slice: 0, series_url.size -%}
+  {%- if event_home == series_url or home_start == series_url and include.only_here != true -%}
+    {%- assign series_events = series_events | push: candidate -%}
+  {%- endif -%}
+{%- endfor -%}

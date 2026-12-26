@@ -1,24 +1,42 @@
+# Older events whose pages haven't moved into folders yet.
+# They appear in the Archive menu and on the page for their place.
+# When an event gets its own folder, delete its entry here.
 items:
-  # Order newest to oldest.
-  - label: US - DC 2026
-    url: /archives/us-2026/
-  - label: Nederland - Mei 2026
-    url: /archives/nl-2026/
-  - label: US - DC 2025
-    url: /archives/us-2025/
-  - label: US - DC 2025 - Critical Effect
+  - series: /us/dc/
+    title: Hackers on the Hill at Critical Effect
+    date: 2025-06-12
+    end_date: 2025-06-13
     url: /archives/us-2025-critical-effect/
-  - label: Canada - Ottawa 2025
-    url: /archives/ca-2025/
-  - label: UK - London 2025
-    url: /archives/uk-2025/
-  - label: UK - London 2024
-    url: /archives/uk-2024/
-  - label: US - DC 2024
+  - series: /us/dc/
+    title: Hackers on the Hill
+    date: 2025-01-09
+    url: /archives/us-2025/
+  - series: /us/dc/
+    title: Hackers on the Hill
+    date: 2024-01-11
     url: /archives/us-2024/
-  - label: US - DC 2023
+  - series: /us/dc/
+    title: Hackers on the Hill
+    date: 2023-01-19
     url: /archives/us-2023/
-  - label: US - DC 2022
+  - series: /us/dc/
+    title: Hackers on the Hill
+    date: 2022-03-23
     url: /archives/us-2022/
-  - label: US - DC 2020
+  - series: /us/dc/
+    title: Hackers on the Hill
+    date: 2020-01-30
     url: /archives/us-2020/
+  - series: /ca/
+    title: Hackers on Parliament Hill
+    date: 2025-11-20
+    end_date: 2025-11-21
+    url: /archives/ca-2025/
+  - series: /uk/
+    title: Hackers in the House
+    date: 2025-12-12
+    url: /archives/uk-2025/
+  - series: /uk/
+    title: Hackers in the House
+    date: 2024-12-13
+    url: /archives/uk-2024/

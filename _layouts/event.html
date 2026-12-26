@@ -1,11 +1,34 @@
 ---
 layout: base
 ---
+{%- comment -%}
+  One event. The words come from the event's own page, and the headings decide where they go:
+  "Schedule", "FAQ" and "Location" get their own styled sections. Everything else is ordinary text.
+  The logo and city come from the page for the place, such as /uk/, unless the event sets its own.
+{%- endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign last_day = page.end_date | default: page.date | date: "%Y-%m-%d" -%}
+{%- include event-home.html event=page -%}
+{%- assign series = site.pages | where: "url", event_home | first -%}
+{%- assign logo = page.logo | default: series.logo -%}
+{%- assign logo_dark = page.logo_dark | default: series.logo_dark | default: logo -%}
+{%- assign city = page.city | default: series.city -%}
+{%- assign body = content | replace: 'href="#contactModal"', 'data-bs-toggle="modal" href="#contactModal"' | replace: 'href="#newsletterModal"', 'data-bs-toggle="modal" href="#newsletterModal"' -%}
+{%- assign parts = body | split: "<h2" -%}
+{%- assign about = parts[0] -%}
+{%- assign schedule = "" -%}{%- assign faq = "" -%}{%- assign where = "" -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign heading = part | split: "</h2>" | first | split: ">" | last | strip | downcase -%}
+  {%- assign text = part | split: "</h2>" | last -%}
+  {%- case heading -%}
+    {%- when "schedule", "agenda", "programma" -%}{%- assign schedule = text -%}
+    {%- when "faq" -%}{%- assign faq = text -%}
+    {%- when "location", "locatie" -%}{%- assign where = text -%}
+    {%- else -%}{%- assign about = about | append: "<h2" | append: part -%}
+  {%- endcase -%}
+{%- endfor -%}
+{%- assign about_check = about | strip -%}
 
-{% assign event = site.data.events[page.event_key] %}
-{% assign page_content = content | strip %}
-
-<!-- ======= Hero Section ======= -->
 <section id="hero" class="section-padding-lg event-hero">
   <div class="container">
     <div class="row justify-content-center">
@@ -13,34 +36,25 @@ layout: base
         <div class="hero-container">
           <div class="row justify-content-center align-items-center">
             <div class="col-10 col-sm-6 col-md-5 text-center mb-4 mb-md-0">
-              <img class="img-fluid mb-4 hero-logo logo-light" src="{{ event.hero.logo }}" alt="{{ event.hero.logo_alt }}">
-              <img class="img-fluid mb-4 hero-logo logo-dark" src="{{ event.hero.logo_dark | default: event.hero.logo }}" alt="{{ event.hero.logo_alt }}">
-              {% if event.hero.date_label %}
-              <h6 class="mt-2 mb-0">{{ event.hero.date_label }}</h6>
-              {% endif %}
-              {% if event.hero.location_label %}
-              <h6{% if event.hero.date_label == nil or event.hero.date_label == "" %} class="mt-2"{% endif %}>{{ event.hero.location_label }}</h6>
-              {% endif %}
+              <img class="img-fluid mb-4 hero-logo logo-light" src="{{ logo }}" alt="{{ page.title }} logo">
+              <img class="img-fluid mb-4 hero-logo logo-dark" src="{{ logo_dark }}" alt="{{ page.title }} logo">
+              <h6 class="mt-2 mb-0">{% include event-dates.html event=page %}</h6>
+              <h6>{{ city }}</h6>
             </div>
             <div class="col-12 col-md-7">
-              <h1 class="mb-3">{{ event.hero.title }}</h1>
-              <p class="mb-4">{{ event.hero.description }}</p>
-              {% if event.hero.notice %}
-              <p><strong>{{ event.hero.notice }}</strong></p>
+              <h1 class="mb-3">{{ page.title }}</h1>
+              <p class="mb-4">{{ page.summary }}</p>
+              {% if page.notice %}
+              <p><strong>{{ page.notice }}</strong></p>
               {% endif %}
-              {% if event.hero.cta %}
-              {% if event.hero.cta.modal_target %}
-              <button type="button" class="button priority me-2 mb-2" data-bs-toggle="modal" data-bs-target="{{ event.hero.cta.modal_target }}">{{ event.hero.cta.label }}</button>
-              {% else %}
-              <a class="button priority me-2 mb-2" href="{{ event.hero.cta.url }}"{% if event.hero.cta.external %} target="_blank" rel="noopener"{% endif %}>{{ event.hero.cta.label }}</a>
+              <span{% if last_day < today %} class="is-past"{% endif %} data-event-date="{{ last_day }}">
+              {% if page.register %}
+              <a class="button priority me-2 mb-2 when-upcoming" href="{{ page.register }}" target="_blank" rel="noopener">{{ page.register_label | default: "Register" }}</a>
               {% endif %}
-              {% if event.hero.cta_secondary %}
-              {% if event.hero.cta_secondary.modal_target %}
-              <button type="button" class="button mb-2" data-bs-toggle="modal" data-bs-target="{{ event.hero.cta_secondary.modal_target }}">{{ event.hero.cta_secondary.label }}</button>
-              {% else %}
-              <a class="button mb-2" href="{{ event.hero.cta_secondary.url }}"{% if event.hero.cta_secondary.external %} target="_blank" rel="noopener"{% endif %}>{{ event.hero.cta_secondary.label }}</a>
-              {% endif %}
-              {% endif %}
+              <button type="button" class="button priority me-2 mb-2{% if page.register %} when-past{% endif %}" data-bs-toggle="modal" data-bs-target="#newsletterModal">Get Notified</button>
+              </span>
+              {% if page.second_link %}
+              <a class="button mb-2" href="{{ page.second_link }}"{% if page.second_link contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ page.second_label }}</a>
               {% endif %}
             </div>
           </div>
@@ -48,24 +62,129 @@ layout: base
       </div>
     </div>
   </div>
-</section><!-- End Hero Section -->
+</section>
 
 <div class="civic-line" aria-hidden="true"></div>
 
-{% if page_content != "" %}
+{% if about_check != "" %}
 <section id="event-about" class="section-padding-md section-bg-primary event-about">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 col-md-10 col-lg-9 col-xl-8 col-xxl-7 event-about-content">
-        {{ content }}
+        {{ about }}
       </div>
     </div>
   </div>
 </section>
 {% endif %}
 
-{% include event-location.html event=event %}
+{% if page.venue %}
+{% assign map_query = page.map | default: page.address | url_encode %}
+<section id="location" class="section-padding-md section-bg-primary">
+  <div class="container-fluid col-md-10 col-lg-9 col-xl-8 col-xxl-7">
+  <div class="row g-4">
+    <div class="col-xl-7 col-xxl-8 location-map">
+      <iframe src="https://www.google.com/maps?q={{ map_query }}&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {{ page.venue }}"></iframe>
+    </div>
+    <div class="col-xl-5 col-xxl-4 location-info">
+      <div class="row justify-content-center">
+        <div class="col-11 position-relative px-3 align-self-center text-center text-xl-start">
+          <h5>{{ page.venue }} (<a href="https://www.google.com/maps?q={{ map_query }}" target="_blank" rel="noopener">Directions</a>)</h5>
+          <p>{{ page.address }}</p>
+          {{ where }}
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+{% endif %}
 
-{% include event-schedule.html event=event %}
+{% if schedule != "" %}
+{% assign items = schedule | split: "<h3" %}
+{% assign intro = items[0] | strip | remove: "<p>" | remove: "</p>" %}
+<section id="schedule" class="section-padding-md section-bg-secondary">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-9 col-xl-8 col-xxl-7">
+        {% if intro != "" %}
+        <div class="row justify-content-center mb-4">
+          <div class="col-12 text-center">
+            <p class="mb-0">{{ intro }}</p>
+          </div>
+        </div>
+        {% endif %}
+        <div class="schedule-list">
+          {% for item in items offset: 1 %}
+          {% assign h = item | split: "</h3>" | first %}
+          {% assign h_open = h | split: ">" | first | append: ">" %}
+          {% assign fields = h | remove_first: h_open | split: "|" %}
+          {% assign detail = item | split: "</h3>" | last %}
+          <div class="row schedule-item">
+            <div class="col-3 col-md-4 row">
+              <div class="col-12 col-md-6"><time>{{ fields[0] | strip }}</time></div>
+            </div>
+            <div class="col-9 col-md-8">
+              {% if detail contains "<h4" %}
+              <div class="row schedule-tracks">
+                {% assign tracks = detail | split: "<h4" %}
+                {% for t in tracks offset: 1 %}
+                {% assign th = t | split: "</h4>" | first | split: ">" | last | split: ":" %}
+                <div class="col-12 col-sm-6 schedule-track">
+                  <span class="track-badge">{{ th[0] | strip }}</span>
+                  <h5>{{ th[1] | strip }}</h5>
+                  {{ t | split: "</h4>" | last }}
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <h5>
+                {{ fields[1] | strip }}
+                {% if fields[2] %}
+                <span>{{ fields[2] | strip }}</span>
+                {% endif %}
+              </h5>
+              {{ detail }}
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-{% include event-faq.html event=event %}
+{% if faq != "" %}
+{% assign items = faq | split: "<h3" %}
+<section id="faq" class="section-padding-md section-bg-primary">
+  <div class="container">
+    <div class="section-header">
+      <h2>FAQ</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-9 col-xl-8">
+        <div class="faq-stack">
+          {% for item in items offset: 1 %}
+          {% assign h = item | split: "</h3>" | first %}
+          {% assign h_open = h | split: ">" | first | append: ">" %}
+          <details class="accordion-minimal faq-item">
+            <summary>{{ h | remove_first: h_open }}</summary>
+            <div class="faq-answer accordion-panel">
+              {{ item | split: "</h3>" | last }}
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-padding-sm section-bg-primary">
+  <div class="container text-center">
+    <p class="mb-0"><a href="{{ series.url }}">More events: {{ series.city }}</a></p>
+  </div>
+</section>

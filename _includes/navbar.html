@@ -5,9 +5,9 @@
 
 <!-- Collapsible navbar content -->
 {% assign nav = site.data.nav %}
-{% assign now = site.time | date: "%s" | plus: 0 %}
-{% assign event_list = site.data.events %}
-{% assign archive_list = site.data.archives.items %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign all_events = site.pages | where: "layout", "event" | sort: "date" %}
+{% assign all_series = site.pages | where: "layout", "series" | sort: "place" %}
 <div class="collapse navbar-collapse" id="navbarNav">
   <nav id="navbar" class="navbar" aria-label="Primary">
     <ul>
@@ -16,25 +16,17 @@
           {{ nav.upcoming.label }}
         </a>
         <ul class="dropdown-menu navbar-dropdown-hoth">
-          {% assign has_upcoming = false %}
-          {% if event_list %}
-            {% for event_pair in event_list %}
-              {% assign event = event_pair[1] %}
-              {% if event.status == "published" and event.show_in_nav != false and event.start_date %}
-                {% assign compare_date = event.end_date | default: event.start_date %}
-                {% assign event_time = compare_date | date: "%s" | plus: 0 %}
-                {% if event_time >= now %}
-                  {% assign has_upcoming = true %}
-                  {% assign event_label = event.nav.label | default: event.hero.title %}
-                  {% assign event_url = event.nav.url | default: event.url %}
-                  <li><a class="dropdown-item" href="{{ event_url }}">{{ event_label }}</a></li>
-                {% endif %}
-              {% endif %}
-            {% endfor %}
+          {% assign last_upcoming = "" %}
+          {% for event in all_events %}
+          {% assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" %}
+          {% if last_day >= today %}
+          {% if last_day > last_upcoming %}{% assign last_upcoming = last_day %}{% endif %}
+          {% include event-home.html event=event %}
+          {% assign series = site.pages | where: "url", event_home | first %}
+          <li class="when-upcoming" data-event-date="{{ last_day }}"><a class="dropdown-item" href="{{ event.url }}">{{ series.city }}: {{ event.date | date: "%B %-d, %Y" }}</a></li>
           {% endif %}
-          {% unless has_upcoming %}
-          <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#newsletterModal" data-analytics-event="newsletter_cta_click" data-analytics-location="upcoming_menu">Hear about the next event</a></li>
-          {% endunless %}
+          {% endfor %}
+          <li{% if last_upcoming != "" %} class="when-past" data-event-date="{{ last_upcoming }}"{% endif %}><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#newsletterModal" data-analytics-event="newsletter_cta_click" data-analytics-location="upcoming_menu">Hear about the next event</a></li>
         </ul>
       </li>
       <li class="nav-item dropdown">
@@ -42,31 +34,20 @@
           {{ nav.archive.label }}
         </a>
         <ul class="dropdown-menu navbar-dropdown-hoth">
-          {% if event_list %}
-            {% for event_pair in event_list %}
-              {% assign event = event_pair[1] %}
-              {% if event.show_in_nav != false and event.start_date %}
-                {% if event.status == "archived" %}
-                  {% assign event_label = event.nav.label | default: event.hero.title %}
-                  {% assign event_url = event.nav.url | default: event.url %}
-                  <li><a class="dropdown-item" href="{{ event_url }}">{{ event_label }}</a></li>
-                {% elsif event.status == "published" %}
-                  {% assign compare_date = event.end_date | default: event.start_date %}
-                  {% assign event_time = compare_date | date: "%s" | plus: 0 %}
-                  {% if event_time < now %}
-                    {% assign event_label = event.nav.label | default: event.hero.title %}
-                    {% assign event_url = event.nav.url | default: event.url %}
-                    <li><a class="dropdown-item" href="{{ event_url }}">{{ event_label }}</a></li>
-                  {% endif %}
-                {% endif %}
-              {% endif %}
-            {% endfor %}
+          {% for series in all_series %}
+          {% assign depth = series.url | split: "/" | size %}
+          {% if depth > 2 %}{% continue %}{% endif %}
+          {% include series-events.html url=series.url %}
+          {% if series_events.size > 0 %}
+          {% assign first_day = series_events.last.end_date | default: series_events.last.date | date: "%Y-%m-%d" %}
+          <li class="when-past{% if first_day < today %} is-past{% endif %}" data-event-date="{{ first_day }}"><a class="dropdown-item fw-bold" href="{{ series.url }}">{{ series.place }}</a></li>
+          {% for event in series_events %}
+          {% include event-home.html event=event %}
+          {% assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" %}
+          <li class="when-past{% if last_day < today %} is-past{% endif %}" data-event-date="{{ last_day }}"><a class="dropdown-item menu-event" href="{{ event.url }}">{% if event_home != series.url %}{{ event_home | split: "/" | last | upcase }}, {% endif %}{{ event.date | date: "%B %Y" }}</a></li>
+          {% endfor %}
           {% endif %}
-          {% if archive_list %}
-            {% for item in archive_list %}
-            <li><a class="dropdown-item" href="{{ item.url }}">{{ item.label }}</a></li>
-            {% endfor %}
-          {% endif %}
+          {% endfor %}
         </ul>
       </li>
       <li class="nav-item dropdown">

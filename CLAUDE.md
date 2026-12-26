@@ -59,9 +59,13 @@ Most edits here are one of two shapes:
 
 - **Content** — adding or updating an event (date, location, speakers,
   banner, archive). Usually driven by a local event organizer who owns
-  the content but isn't a web developer. Touches `_data/events/*.yml`,
-  region `.md` files, `_data/pages/index.yml`, `_data/banners.yml`,
-  `_data/archives.yml`, and `archives/`.
+  the content but isn't a web developer. Each event is one page of ordinary
+  text in a folder for its place and year, such as `uk/2026/index.md` or
+  `us/dc/2026/index.md`. Places use two-letter codes, in lowercase. To add
+  one, copy `_templates/event.md`; photos go in the same folder. The menus,
+  homepage cards and place pages (such as `uk/index.md`) build themselves from
+  those folders. `_data/events/` is no longer used. Older events still listed
+  in `_data/archives.yml` haven't moved into folders yet.
 - **Infrastructure** — site-wide structure, layouts, CSS, JS, data
   model, analytics, build. Usually driven by the maintainer. Touches
   `_layouts/`, `_includes/`, `assets/`, `_config.yml`, `docs/`,

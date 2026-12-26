@@ -1,0 +1,9 @@
+{%- comment -%}
+  Sets "event_home": the address of the place an event belongs to, which is the folder its own folder is in.
+  /uk/2026/ belongs to /uk/, and /us/dc/2026/ belongs to /us/dc/.
+{%- endcomment -%}
+{%- assign event_home = include.event.series -%}
+{%- unless event_home -%}
+  {%- assign own_folder = include.event.url | split: "/" | last | append: "/" -%}
+  {%- assign event_home = include.event.url | split: own_folder | first -%}
+{%- endunless -%}
