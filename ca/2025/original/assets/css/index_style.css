@@ -1,0 +1,1154 @@
+/**
+* Style Name: Hackers on the Hill 2024
+* Updated: November 27, 2023 with Bootstrap v5.3.2
+* Author: Beau Woods
+* Based On: TheEvent, by BootstrapMade https://bootstrapmade.com/theevent-conference-event-bootstrap-template/
+* License: MIT
+*/
+
+:root {
+  /* Core Colors - Fun purple palette with WCAG AA compliance */
+  --dark-grey: #222222;
+  --shmoo-white: #F5F5F5;
+  --light-purple: #B59ADB;
+  --dark-purple: #6A4B9A;
+  --pure-white: #FFFFFF;
+  --dark-black: #121212;
+
+  /* Semantic Hierarchy (Light Mode) */
+  --text-primary: var(--dark-grey);
+  --text-secondary: rgba(34, 34, 34, 0.6);  /* dark-grey at 60% */
+  --text-inverse: var(--pure-white);
+  --bg-primary: var(--pure-white);
+  --bg-secondary: var(--shmoo-white);
+  --accent-primary: var(--dark-purple);
+  --accent-secondary: var(--light-purple);
+  --shadow-color: rgba(34, 34, 34, 0.1);  /* dark-grey at 10% */
+  --shadow-hover: rgba(34, 34, 34, 0.15);  /* dark-grey at 15% */
+  --border-accent: rgba(123, 95, 163, 0.15);  /* dark-purple at 15% */
+
+  /* Smooth theme transitions */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/*--------------------------------------------------------------
+# Dark Mode
+# Flipped color palette for dark theme
+--------------------------------------------------------------*/
+[data-theme="dark"] {
+  /* Semantic Hierarchy (Dark Mode) */
+  --text-primary: var(--shmoo-white);
+  --text-secondary: rgba(245, 245, 245, 0.6);  /* shmoo-white at 60% */
+  --text-inverse: var(--dark-black);
+  --bg-primary: var(--dark-black);
+  --bg-secondary: var(--dark-grey);
+  --accent-primary: var(--light-purple);
+  --accent-secondary: var(--dark-purple);
+  --shadow-color: rgba(18, 18, 18, 0.1);  /* dark black at 10% */
+  --shadow-hover: rgba(18, 18, 18, 0.15);  /* dark black at 15% */
+  --border-accent: rgba(230, 220, 239, 0.15);  /* light-purple at 15% */
+}
+
+/* Invert logo colors for dark mode */
+[data-theme="dark"] #header .logo img,
+[data-theme="dark"] #hero img,
+[data-theme="dark"] #footer img,
+[data-theme="dark"] .location-card .card-logo img:not(.event-logo) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/*--------------------------------------------------------------
+## Default and common element definitions
+-------------------------------------------------------------- */
+.navbar a.dropdown-item,
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Manrope', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+p {
+    padding: 0;
+    margin: 0 auto 16px auto;
+    font-weight: 400;
+    /* letter-spacing: -0.025em; */
+    max-width: 65ch;
+}
+
+/* Exclude UI components from max-width constraint */
+.location-card p,
+.modal-body p,
+#footer p {
+    max-width: none;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+h4 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+h5,
+h6 {
+    font-weight: 500;
+    padding: 0;
+}
+
+a {
+    color: var(--accent-primary);
+    transition: color 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 1px 1px;
+    background-color: transparent;
+}
+
+a:hover,
+a:active,
+a:focus {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+    text-decoration: none;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    padding: 8px 12px;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    border-radius: 6px;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+    z-index: 2000;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+/* Exclude social links and location cards from general link hover styling */
+#footer .social-links a:hover,
+#footer .social-links a:active,
+#footer .social-links a:focus,
+#header .logo:hover,
+#header .logo:active,
+#header .logo:focus,
+.location-card:hover,
+.location-card:active,
+.location-card:focus {
+    color: var(--accent-primary);
+    background-color: var(--bg-primary);
+}
+
+#header .logo {
+    padding: 0;
+    background-color: transparent;
+}
+
+.button {
+    background-color: var(--accent-primary);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 1337px;
+    padding: 8px 16px;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: var(--accent-primary);
+    outline: 2px solid var(--accent-primary);
+}
+
+/*--------------------------------------------------------------
+# Spacing System & Layout Patterns
+--------------------------------------------------------------*/
+/* 
+  Section Padding Scale:
+  - .section-padding-lg  = 120px (Hero, major entry points)
+  - .section-padding     = 80px  (Standard content sections)
+  - .section-padding-sm  = 60px  (Compact areas, transitions)
+  
+  Content Width Patterns:
+  All sections use proper Bootstrap structure: container → row → col-*
+  
+  Wide sections (Hero, Events, Footer):
+    .container > .row > .col-12.col-lg-9
+    → 100% on mobile/tablet, 75% on large screens (900px of 1200px)
+  
+  Standard sections (Problem, About):
+    .container > .row > .col-12.col-md-10.col-lg-8
+    → 100% on mobile, 83% on medium (800px of 960px), 66% on large (800px of 1200px)
+    → Narrower for better readability of body text
+*/
+.section-padding { padding: 80px 0; }
+.section-padding-sm { padding: 60px 0; }
+.section-padding-lg { padding: 160px 0; }
+
+/*--------------------------------------------------------------
+# Impact Strip
+--------------------------------------------------------------*/
+.impact-strip {
+    background: var(--bg-secondary);
+}
+
+.impact-number {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.impact-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/*--------------------------------------------------------------
+# Announcement Bars
+# Shared styles for info-bar and event-banner components
+--------------------------------------------------------------*/
+.event-banner {
+    background: var(--accent-primary);
+    border: none;
+    border-radius: 0;
+    padding: 18px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+/* Make this one thinner than event banner */
+.info-bar {
+  padding: 6px 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.info-bar .info-bar-content {
+    display: flex;
+    justify-content: center;
+}
+
+.event-banner .banner-label,
+.event-banner .banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--pure-white);
+}
+
+.info-bar .info-bar-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.info-bar .info-label,
+.info-bar a {
+    color: var(--accent-primary);
+}
+
+.event-banner a:hover {
+    color: var(--accent-primary);
+    background-color: var(--text-inverse);
+}
+
+.info-bar a:hover {
+    color: var(--text-inverse);
+    background-color: var(--accent-primary);
+}
+
+/*--------------------------------------------------------------
+# Header
+--------------------------------------------------------------*/
+#header {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 50px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    z-index: 997;
+}
+
+#header .logo img {
+    height: 40px;
+    transition: all 0.2s;
+}
+
+/*--------------------------------------------------------------
+# Event Banner
+# Appears below fixed header for time-sensitive announcements
+# margin-top must equal header height (50px) to prevent overlap
+--------------------------------------------------------------*/
+.event-banner {
+    margin-top: 50px !important;  /* Must match #header height */
+    margin-bottom: 0 !important;
+    position: sticky;
+    top: 50px;
+    z-index: 995;
+    transition: opacity 1s ease, transform 1s ease, box-shadow 1s ease;
+}
+
+.event-banner .banner-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.event-banner.is-sticky {
+    box-shadow: 0 6px 16px var(--shadow-hover);
+}
+
+.event-banner.is-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+@media (max-width: 575px) {
+    .event-banner .banner-content,
+    .info-bar .info-bar-content {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+    .event-banner .banner-icon {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/*--------------------------------------------------------------
+# Modal Styling
+# Bootstrap modal overrides for event announcements and info popups
+# Typography inherits from global styles for consistency
+--------------------------------------------------------------*/
+.modal-content,
+.modal-header,
+.modal-body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.modal-content {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.modal-header {
+    border-bottom: 0;
+    padding: 28px 32px 12px;
+}
+
+.modal-title {
+    color: var(--text-primary);
+    font-size: 2rem;  /* Larger than body h3 (28px) but not overwhelming */
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 20px 32px 32px;
+}
+
+/* Improve close-button visibility in dark mode */
+.btn-close {
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
+}
+
+.btn-close:hover,
+.btn-close:focus {
+    opacity: 1;
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+/* Close button positioning for headerless modals */
+.modal--headerless .modal-content {
+    position: relative;
+    overflow: hidden;
+}
+
+.modal--headerless .btn-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    opacity: 1;
+}
+
+.modal--headerless .modal-body {
+    padding-top: 52px;
+}
+
+/* Newsletter modal layout adjustments */
+#newsletterModal .modal-dialog {
+    max-width: 760px;
+}
+
+#newsletterModal .modal-body {
+    padding: 52px 24px 28px;
+}
+
+#newsletterModal .modal-body p {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 575px) {
+    #newsletterModal .modal-dialog {
+        margin: 8px;
+    }
+
+    #newsletterModal .modal-body {
+        padding: 44px 8px 8px;
+    }
+
+    .modal--headerless .modal-body {
+        padding-top: 44px;
+    }
+
+    #newsletterModal .modal-body .row {
+        --bs-gutter-x: 0;
+        --bs-gutter-y: 12px;
+    }
+
+    .modal-header {
+        padding: 22px 20px 10px;
+    }
+
+    .modal-body {
+        padding: 18px 20px 24px;
+    }
+}
+
+/* Add top margin to subsequent headings for visual separation */
+.modal-body h3:not(:first-child) {
+    margin-top: 32px;
+}
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+#footer {
+    padding: 20px 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    text-align: center;
+    border-top: 1px solid var(--shadow-color);
+}
+
+  #footer .social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  #footer .social-links a {
+    display: inline-flex;
+    color: var(--accent-primary);
+    line-height: 1;
+    transition: transform 0.2s ease;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform-origin: center;
+  }
+  
+  #footer .social-links a:hover,
+  #footer .social-links a:active,
+  #footer .social-links a:focus {
+    transform: scale(1.15);
+    color: var(--accent-primary);
+    background-color: transparent;
+  }
+  
+  #footer .social-links a i {
+    line-height: 0;
+    font-size: 1.5rem;
+  }
+
+  #footer .logo img {
+    height: 40px;
+  }
+
+  #footer .tagline {
+    font-size: 0.875rem;
+  }
+
+  #footer .attribution p {
+    font-size: 0.625rem;
+    margin: 8px 0;
+    opacity: 0.5;
+  }
+
+/*--------------------------------------------------------------
+# Event Location Cards
+# Display global event locations (US, Canada, UK) with logos and dates
+# Cards use flexbox to ensure consistent heights across the row
+--------------------------------------------------------------*/
+.location-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--shadow-color);
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+    height: 100%;
+}
+
+.location-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px var(--shadow-hover);
+    text-decoration: none;
+}
+
+.location-card .event-logo {
+    display: block;
+}
+
+.location-card .logo-dark {
+    display: none;
+}
+
+[data-theme="dark"] .location-card .logo-light {
+    display: none;
+}
+
+[data-theme="dark"] .location-card .logo-dark {
+    display: block;
+}
+
+.location-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px var(--shadow-hover);
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 4px;
+    text-decoration: none;
+}
+
+.location-card .card-logo {
+    width: 100%;
+    height: 140px;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+}
+
+.location-card .card-logo::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-primary);
+}
+
+.location-card .card-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.location-card .card-body {
+    padding: 20px;
+    background: var(--bg-primary);
+}
+
+.location-card .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.location-card .card-location {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.location-card .card-detail {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+.location-card .card-date-next {
+    font-size: 0.8125rem;
+    color: var(--accent-primary);
+    font-weight: 500;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--accent-secondary);
+}
+
+.location-card .card-date-last {
+    font-size: 0.8125rem;
+    color: var(--accent-secondary);
+    font-weight: 500;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--accent-secondary);
+}
+
+/* The badge for upcoming events and archives should always be paired with the "button" attribute first */
+.location-card .card-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 1337px;
+}
+
+  
+/*--------------------------------------------------------------
+## Navbar
+-------------------------------------------------------------- */
+/* Hamburger menu button */
+.navbar-toggler {
+  border: 2px solid var(--accent-primary);
+  padding: 4px 8px;
+  background: transparent;
+  border-radius: 4px;
+  display: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem var(--accent-secondary);
+  outline: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236A4B9A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23B59ADB' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar {
+    padding: 0;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    font-size: 0.875rem;
+  }
+
+  /* Override Bootstrap collapse - show navbar on desktop */
+  .navbar-collapse {
+    display: flex !important;
+    justify-content: flex-end;
+  }
+  
+  .navbar-collapse .navbar {
+    display: block;
+  }
+  
+  .navbar-collapse .navbar ul {
+    display: flex;
+  }
+  
+  .navbar ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+  
+  .navbar li {
+    position: relative;
+  }
+  
+  .navbar>ul>li {
+    white-space: nowrap;
+    padding: 10px 0 10px 12px;
+  }
+
+.navbar a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: 0.3s;
+    padding: 0;
+    background-color: transparent;
+}
+
+/* Ensure buttons in navbar keep their proper styling */
+.navbar a.button {
+    color: var(--text-inverse);
+    text-decoration: none;
+    padding: 10px 14px;
+}
+
+.navbar a:hover:before,
+.navbar li:hover>a:before,
+.navbar .active:before {
+  visibility: visible;
+  width: 80%;
+}
+
+/* No special hover styling for navbar links (Upcoming, Archive text) */
+.navbar a:not(.button):not(.dropdown-item):hover,
+.navbar a:not(.button):not(.dropdown-item):active,
+.navbar .active:not(.button):not(.dropdown-item),
+.navbar .active:not(.button):not(.dropdown-item):focus,
+.navbar li:hover>a:not(.button):not(.dropdown-item), 
+.navbar ul li:hover>a:not(.button):not(.dropdown-item) {
+    color: var(--accent-primary);
+    background-color: transparent;
+    text-decoration: none;
+    transform: none;
+}
+
+/* Buttons in navbar should maintain button hover behavior */
+
+.navbar a:focus-visible,
+.navbar a.dropdown-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.nav-link:focus {
+  color: var(--accent-primary);
+  transform: none;
+}
+
+/* Navbar Dropdown */
+/* Hide dropdowns by default - using !important to override Bootstrap */
+.navbar .dropdown-menu,
+.navbar .navbar-dropdown-hoth {
+  display: none !important;
+}
+
+/* Show dropdown when Bootstrap adds .show class */
+.navbar .dropdown-menu.show {
+  display: block !important;
+}
+
+/* Improved dropdown visibility with light purple background */
+.navbar .dropdown-menu {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadow-hover);
+  padding: 0;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.navbar a.dropdown-item {
+  font-weight: 300;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  padding: 6px 16px;
+  transition: background-color 0.2s ease;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.navbar a.dropdown-item:hover {
+  background-color: var(--accent-primary) !important;
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+## Theme Toggle
+--------------------------------------------------------------*/
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  transition: color 0.3s ease, transform 0.2s ease;
+  font-size: 1rem;
+  transform-origin: center;
+}
+
+.theme-toggle:hover {
+  color: var(--accent-primary);
+  transform: scale(1.15);
+}
+
+.theme-toggle:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*--------------------------------------------------------------
+## Hero Section
+--------------------------------------------------------------*/
+#hero {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    width: 100%;
+    background-size: cover;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  #hero .hero-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+
+/*--------------------------------------------------------------
+## Sections Header
+--------------------------------------------------------------*/
+.section-header {
+    margin-bottom: 24px;
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+
+/*--------------------------------------------------------------
+## About Section
+--------------------------------------------------------------*/
+#hero,
+#problem,
+#about,
+#events {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+#about figcaption {
+    font-size: 0.875rem;
+    text-align: center;
+    padding: 10px;
+    margin: 0;
+}
+
+/* Icon styling for about section - unified 48px for all icons */
+#about i,
+#problem i {
+    font-size: 3rem;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
+    transition: transform 0.2s ease;
+    transform-origin: center;
+}
+
+#about figure:hover i,
+#problem .col-md-4:hover i {
+    transform: scale(1.15);
+}
+
+
+/*--------------------------------------------------------------
+# Mobile Responsive Adjustments
+--------------------------------------------------------------*/
+
+/* Tablet adjustments (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  #hero .hero-container {
+    padding: 0 30px;
+  }
+
+  #footer p {
+    font-size: 0.75rem !important;
+  }
+
+  #footer .social-links {
+    gap: 12px;
+  }
+
+  #footer .social-links a {
+    min-width: auto;
+    min-height: auto;
+  }
+
+  #footer .social-links a i {
+    font-size: 1.25rem;
+  }
+}
+
+/* Mobile adjustments (767px and below) */
+@media (max-width: 767px) {
+  .container,
+  .container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  #hero .hero-container {
+    padding: 0 20px;
+  }
+
+  #hero.section-padding-lg {
+    padding: 60px 0;
+  }
+  
+  .location-card {
+    margin: 0 10px;
+  }
+  
+  /* Add vertical spacing between footer sections on mobile */
+  #footer .row.align-items-center > .col-12:not(:last-child) {
+    margin-bottom: 20px;
+  }
+
+  /* Show hamburger menu on mobile */
+  .navbar-toggler {
+    display: block;
+  }
+  
+  /* Hide menu by default on mobile */
+  .navbar-collapse:not(.show) {
+    display: none !important;
+  }
+
+  /* Remove Bootstrap collapse animation delay on mobile */
+  .navbar-collapse.collapsing {
+    transition: none;
+  }
+
+  /* Mobile menu dropdown styles */
+  .navbar-collapse.show {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    background: var(--bg-primary);
+    border: 1px solid var(--shadow-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    padding: 12px 0;
+    min-width: 200px;
+    z-index: 1000;
+    display: block !important;
+    justify-content: normal;
+  }
+  
+  .navbar-collapse.show #navbar ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .navbar-collapse.show #navbar li {
+    padding: 8px 16px;
+  }
+  
+  .navbar-collapse.show #navbar a {
+    display: block;
+    width: 100%;
+  }
+  
+  .navbar-collapse.show .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    margin-top: 8px;
+    padding-left: 0;
+    background: transparent;
+  }
+  
+  .navbar-collapse.show .dropdown-menu .dropdown-item {
+    padding: 6px 16px 6px 32px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Font Awesome Icons
+--------------------------------------------------------------*/
+/* Font Awesome Free 7.1.0 - https://fontawesome.com/license/free */
+@font-face {
+  font-family: 'Font Awesome 7 Regular Free';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../vendor/fontawesome/webfonts/fa-regular-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Font Awesome 7 Solid Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("../vendor/fontawesome/webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Font Awesome 7 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../vendor/fontawesome/webfonts/fa-brands-400.woff2") format("woff2");
+}
+
+
+.fa, .fa-regular {
+  font-family: 'Font Awesome 7 Regular Free';
+  font-weight: 400;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.fa, .fa-solid {
+  font-family: 'Font Awesome 7 Solid Free';
+  font-weight: 900;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.fa-brands {
+  font-family: 'Font Awesome 7 Brands';
+  font-weight: 400;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.fa-2xl {
+  font-size: 2em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+
+/* Solid icons */
+.fa-brain::before { content: "\f5dc"; }
+.fa-bug::before { content: "\f188"; }
+.fa-eye-slash::before { content: "\f070"; }
+.fa-industry::before { content: "\f275"; }
+.fa-key::before { content: "\f084"; }
+.fa-landmark::before { content: "\f66f"; }
+.fa-lightbulb::before { content: "\f0eb"; }
+.fa-moon::before { content: "\f186"; }
+.fa-network-wired::before { content: "\f6ff"; }
+.fa-puzzle-piece::before { content: "\f12e"; }
+.fa-sack-dollar::before { content: "\f81d"; }
+.fa-bullhorn::before { content: "\f0a1"; }
+.fa-sun::before { content: "\f185"; }
+.fa-truck-fast::before { content: "\f48b"; }
+
+/* Brand icons */
+.fa-bluesky::before { content: "\e671"; }
+.fa-instagram::before { content: "\f16d"; }
+.fa-linkedin::before { content: "\f08c"; }
+
+/* Bluesky icon size adjustment (wider viewBox than other icons) */
+.fa-bluesky {
+  font-size: 0.85em;
+  vertical-align: 0.05em;
+}
+
+/*--------------------------------------------------------------
+# Print Styles
+--------------------------------------------------------------*/
+@media print {
+  #header,
+  .event-banner,
+  .info-bar,
+  #footer .social-links,
+  .theme-toggle {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+  
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+  
+  .location-card {
+    page-break-inside: avoid;
+  }
+}
+
+.sender-form-field {
+    text-align: center;
+}

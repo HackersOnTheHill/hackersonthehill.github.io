@@ -6,5 +6,26 @@
 /us-2026/            /us/dc/2026/         301
 /archives/us-2026/   /us/dc/2026/         301
 /archives/nl-2026/   /nl/2026/            301
-/uk/2024/            /archives/uk-2024/   301
-/uk/2025/            /archives/uk-2025/   301
+/archives/us-2020/                   /us/dc/2020/                   301
+/archives/us-2022/                   /us/dc/2022/                   301
+/archives/us-2023/                   /us/dc/2023/                   301
+/archives/us-2024/                   /us/dc/2024/                   301
+/archives/us-2025/                   /us/dc/2025/                   301
+/archives/us-2025-critical-effect/   /us/dc/2025-critical-effect/   301
+/archives/uk-2024/                   /uk/2024/                      301
+/archives/uk-2025/                   /uk/2025/                      301
+/archives/ca-2025/                   /ca/2025/                      301
+
+# The addresses each old site used to have. These start working once the address is
+# attached to the main site in Netlify and its branch is deleted.
+https://us-2025.hackersonthehill.org/critical-effect/*  https://hackersonthehill.org/us/dc/2025-critical-effect/  301!
+https://2020.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2020/  301!
+https://2022.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2022/  301!
+https://2023.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2023/  301!
+https://2024.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2024/  301!
+https://us-2025.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2025/  301!
+https://us-2026.hackersonthehill.org/*  https://hackersonthehill.org/us/dc/2026/  301!
+https://uk-2024.hackersonthehill.org/*  https://hackersonthehill.org/uk/2024/  301!
+https://uk-2025.hackersonthehill.org/*  https://hackersonthehill.org/uk/2025/  301!
+https://ca-2025.hackersonthehill.org/*  https://hackersonthehill.org/ca/2025/  301!
+https://nl-2026.hackersonthehill.org/*  https://hackersonthehill.org/nl/2026/  301!
