@@ -11,7 +11,8 @@ layout: base
 {%- include event-home.html event=page -%}
 {%- assign series = site.pages | where: "url", event_home | first -%}
 {%- assign logo = page.logo | default: series.logo -%}
-{%- assign logo_dark = page.logo_dark | default: series.logo_dark | default: logo -%}
+{%- if page.logo -%}{%- assign logo_dark = page.logo_dark | default: page.logo -%}
+{%- else -%}{%- assign logo_dark = page.logo_dark | default: series.logo_dark | default: logo -%}{%- endif -%}
 {%- assign city = page.city | default: series.city -%}
 {%- assign body = content | replace: 'href="#contactModal"', 'data-bs-toggle="modal" href="#contactModal"' | replace: 'href="#newsletterModal"', 'data-bs-toggle="modal" href="#newsletterModal"' -%}
 {%- assign parts = body | split: "<h2" -%}

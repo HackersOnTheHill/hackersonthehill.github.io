@@ -2,7 +2,7 @@
 layout: event
 title: Hackers in the House
 date: 2026-12-11
-summary: Where cyber meets policy. UK security professionals meet the civil servants shaping UK cyber policy.
+summary: UK security professionals meet the civil servants shaping UK cyber policy.
 notice: Registration for December 2026 is closed.
 ---
 

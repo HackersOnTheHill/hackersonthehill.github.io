@@ -304,7 +304,7 @@ between them.
 ### Task 3.1: Bring the older events into the new format
 **Priority:** Medium
 **Effort:** under 30 minutes for all thirteen pages
-**Status:** Todo
+**Status:** London built (2026-12-28). Ottawa and DC to do
 **Files:** `uk/2024/`, `uk/2025/`, `ca/2025/`, `us/dc/2017/` to `us/dc/2025-critical-effect/`, `_redirects`
 
 **Description:**
@@ -411,3 +411,5 @@ Not part of this plan:
   maintainer's request.
 - 2026-12-26: Stage 2 live. Editing guide written ahead of Stage 3. Added the 2019
   tour, and left out a private 2018 one, after the maintainer's answers.
+- 2026-12-28: Editing guide live. London 2024 and 2025 built, each with its own logo
+  from that year.
