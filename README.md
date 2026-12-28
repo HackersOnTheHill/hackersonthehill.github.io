@@ -22,8 +22,6 @@ Open a pull request. Netlify builds the site and adds a comment with a preview l
 - `assets/vendor/` → other people's code (Bootstrap, AOS, Font Awesome). Avoid editing it unless upgrading.
 - `CNAME` → domain mapping. Don't remove it.
 
-`_data/events/`, `_data/regions.yml` and `docs/templates/` are left over from the old structure and will be removed.
-
 ## Design/behavior notes
 - Look/feel: modern, clean, and minimal. The [Style Guide](/style-guide) has full details.
 - Fixed header at the top; banners sit below it. Hero, Problem, About, and Events share a light background.
