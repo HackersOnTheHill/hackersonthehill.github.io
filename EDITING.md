@@ -63,6 +63,13 @@ itself. You only need to add a few lines about how it went, and a photo if you h
    ![About 40 people on the steps of a stone building](group.jpg)
    ```
 
+## Older events
+
+Events up to 2025 show the site exactly as it looked that year. Each one is saved in a
+folder called `original`, such as `uk/2024/original/`. Please don't change anything in
+those folders. Before the site is redesigned, the newer events need saving the same way.
+Ask Claude to do that part.
+
 ## Add a place
 
 Copy `_templates/series.md` into a new file named with the place's two-letter code, in

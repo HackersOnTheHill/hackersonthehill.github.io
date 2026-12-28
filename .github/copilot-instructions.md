@@ -44,13 +44,14 @@ Purpose: Make LLM designers/developers productive in this Jekyll static-site rep
 ## Content/data
 - Main page: `index.md` with `layout: index`; its questions are in `_data/pages/index.yml`.
 - Events: one page each, in a folder for place and year (`uk/2026/index.md`, `us/dc/2026/index.md`), with `layout: event`. All the details are at the top of the page; photos sit beside it. Don't put event details in `_data/`.
+- Older events: `layout: archive`, which shows the saved site in the `original` folder beside the page. `title` is the browser tab; `event_title` is the name in lists. Never edit the saved files.
 - Places: `layout: series` (`uk/index.md`). The list of events builds itself.
 - `_plugins/check.rb` stops the build if it finds a mistake. If you add a setting that every page needs, add it there too.
 - Head/meta: `_includes/head.html`.
 
 ## Workflows to remember
 - Add or change an event, photo or place: follow `EDITING.md`.
-- Archive an event: nothing to do. Past events stay at the same address, and the menus and cards update themselves. Don't create a branch for it.
+- Archive an event: nothing to do. Past events stay at the same address, and the menus and cards update themselves. Don't create a branch for it. Before a redesign, save it as described in `CLAUDE.md`.
 - Move a page: add the old address to `_redirects`.
 - Add/adjust banner: edit `_data/banners.yml`; ensure margin-top clears fixed header.
 - Add icon: define glyph in the Font Awesome section of `main.css` (`.fa-name::before { content: "\fXXX"; }`).

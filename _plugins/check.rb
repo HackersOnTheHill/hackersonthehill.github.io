@@ -63,7 +63,8 @@ module SiteCheck
         needed = countries.include?(page.url) ? %w(place logo) : %w(place city logo)
         needed.each { |name| problems << "#{page.path}: add a '#{name}:' line at the top" if page.data[name].to_s.strip.empty? }
       end
-      next unless layout == "event"
+      problems << "#{page.path}: add an 'event_title:' line at the top" if layout == "archive" && page.data["event_title"].to_s.strip.empty?
+      next unless %w(event archive).include?(layout)
 
       home = page.url.sub(%r{[^/]+/\z}, "")
       problems << "#{page.path}: events go inside a folder for their place, such as uk/2027/index.md or us/dc/2027/index.md" unless (places - countries).include?(home)

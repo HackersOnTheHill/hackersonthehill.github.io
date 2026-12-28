@@ -71,7 +71,8 @@ layout: base
             <div class="col-4"><time datetime="{{ event.date | date: "%Y-%m-%d" }}">{% include event-dates.html event=event %}</time></div>
             <div class="col-8">
               {%- assign year = event.date | date: "%Y" -%}
-              <h5><a href="{{ event.url }}">{{ event.title }}{% unless event.title contains year %} {{ year }}{% endunless %}</a>
+              {%- assign event_title = event.event_title | default: event.title -%}
+              <h5><a href="{{ event.url }}">{{ event_title }}{% unless event_title contains year %} {{ year }}{% endunless %}</a>
               {%- include event-home.html event=event -%}
               {%- if event_home != page.url -%}
               {{ " " }}<span class="track-badge align-middle">{{ event_home | split: "/" | last | upcase }}</span>

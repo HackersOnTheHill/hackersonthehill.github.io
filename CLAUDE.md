@@ -64,8 +64,9 @@ Most edits here are one of two shapes:
   `us/dc/2026/index.md`. Places use two-letter codes, in lowercase. `EDITING.md`
   has the steps for changing a page and adding an event, photo or place. The
   menus, homepage cards and place pages (such as `uk/index.md`) build
-  themselves from those folders. Older events are listed in
-  `_data/archives.yml` and open their original sites.
+  themselves from those folders. Older events, such as
+  `uk/2024/`, show their original site, saved in the `original` folder beside
+  the page (`layout: archive`).
 - **Infrastructure** — site-wide structure, layouts, CSS, JS, data
   model, analytics, build. Usually driven by the maintainer. Touches
   `_layouts/`, `_includes/`, `assets/`, `_config.yml`, `docs/`,
@@ -108,7 +109,12 @@ Safer. Sooner. Together."* — sets the register.
   - details on the homepage cards
 - Don't move text around on past event pages, or change their layout or style. Don't
   rebuild them either. The archive shows how each year's site really looked, and
-  leaving it alone keeps the work down.
+  leaving it alone keeps the work down. Never edit anything in an `original` folder.
+- Before a redesign, save every event that still uses `layout: event` first, or it will
+  change with the rest of the site. Copy the finished page from the live site, with every
+  file it loads, into an `original` folder beside `index.md`. Change its links to those
+  files so they work from there. Then switch `index.md` to `layout: archive`, as in
+  `uk/2024/index.md`, and compare the two versions on desktop and phone.
 - Don't duplicate `.github/copilot-instructions.md` here; point to it.
 - Don't introduce new frameworks, build tooling, or npm packages.
 - Don't remove `CNAME`.
