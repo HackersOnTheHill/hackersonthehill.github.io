@@ -2,7 +2,7 @@
 layout: series
 title: Hackers on the Hill Colorado
 place: Colorado
-city: Denver, Colorado
+city: Denver
 detail: State Services Building
 logo: /assets/img/hoth-colorado-dome.svg
 logo_dark: /assets/img/hoth-colorado-dome.svg

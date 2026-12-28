@@ -65,7 +65,7 @@ Most edits here are one of two shapes:
   has the steps for changing a page and adding an event, photo or place. The
   menus, homepage cards and place pages (such as `uk/index.md`) build
   themselves from those folders. `_data/events/` is no longer used. Older
-  events still listed in `_data/archives.yml` haven't moved into folders yet.
+  events are listed in `_data/archives.yml` and open their original sites.
 - **Infrastructure** — site-wide structure, layouts, CSS, JS, data
   model, analytics, build. Usually driven by the maintainer. Touches
   `_layouts/`, `_includes/`, `assets/`, `_config.yml`, `docs/`,
@@ -99,6 +99,16 @@ Safer. Sooner. Together."* — sets the register.
 
 ## Don't
 
+- Don't change, add or remove any wording on the site without asking the
+  maintainer first. Show the exact old and new words at the top of your message,
+  never inside a longer summary. That includes headings, buttons, menus, taglines
+  and text you were given to post. These are fine without asking, but still list them:
+  - replacing "sign up" or "register" with "Get Notified" once an event has passed
+  - making a link say which event it means, such as "Hackers on the Hill DC 2026"
+  - details on the homepage cards
+- Don't move text around on past event pages, or change their layout or style. Don't
+  rebuild them either. The archive shows how each year's site really looked, and
+  leaving it alone keeps the work down.
 - Don't duplicate `.github/copilot-instructions.md` here; point to it.
 - Don't introduce new frameworks, build tooling, or npm packages.
 - Don't remove `CNAME`.

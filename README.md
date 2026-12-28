@@ -16,7 +16,7 @@ Open a pull request. Netlify builds the site and adds a comment with a preview l
 - `index.md` → the homepage. Its wording is in `_layouts/index.html` and `_data/pages/index.yml`.
 - `_layouts/` → page templates: `event.html` for events, `series.html` for places, `index.html`, `base.html`.
 - `_includes/` → reusable pieces: menus (`navbar.html`), homepage cards (`event-cards.html`), search and sharing details (`head.html`), footer.
-- `_data/` → the homepage questions (`pages/index.yml`), the banner (`banners.yml`), the Resources menu (`nav.yml`), and links to older events that haven't moved into folders yet (`archives.yml`).
+- `_data/` → the homepage questions (`pages/index.yml`), the banner (`banners.yml`), the Resources menu (`nav.yml`), and links to older events, which stay as their original sites (`archives.yml`).
 - `_plugins/check.rb` → looks for mistakes each time the site is built, and stops it going live if it finds one.
 - `assets/css/main.css` and `assets/js/main.js` → styles and small scripts.
 - `assets/vendor/` → other people's code (Bootstrap, AOS, Font Awesome). Avoid editing it unless upgrading.

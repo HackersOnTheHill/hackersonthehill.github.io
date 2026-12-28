@@ -39,7 +39,7 @@ layout: base
             <div class="col-10 col-sm-6 col-md-5 text-center mb-4 mb-md-0">
               <img class="img-fluid mb-4 hero-logo logo-light" src="{{ logo }}" alt="{{ page.title }} logo">
               <img class="img-fluid mb-4 hero-logo logo-dark" src="{{ logo_dark }}" alt="{{ page.title }} logo">
-              <h6 class="mt-2 mb-0">{% include event-dates.html event=page %}</h6>
+              <h6 class="mt-2 mb-0">{% if page.date_label %}{{ page.date_label }}{% else %}{% include event-dates.html event=page %}{% endif %}</h6>
               <h6>{{ city }}</h6>
             </div>
             <div class="col-12 col-md-7">
