@@ -2,6 +2,7 @@
 layout: event
 title: Hackers on the Hill Colorado
 date: 2026-02-10
+city: Denver, Colorado
 summary: Candid, technical policy conversations between cybersecurity researchers and state policymakers.
 notice: Applications are closed.
 venue: State Services Building

@@ -132,21 +132,21 @@ A trial version was built in a temporary folder. Nothing on the site changed.
 
 | Event | Date | Content comes from | Old addresses | New address |
 |---|---|---|---|---|
-| DC, January 2017 | 2017-01-13 | public tweets | none | `/us/dc/2017/` |
-| DC, October 2017 (BSides DC) | 2017-10-06 | public tweets | none | `/us/dc/2017-bsides-dc/` |
-| DC 2018 | 2018-01-19 | public tweets | none | `/us/dc/2018/` |
-| DC 2019 | to confirm, probably January | the maintainer; a public tweet from 2019-01-11 says it was going ahead | none | `/us/dc/2019/` |
-| DC 2020 | 2020-01-30 | branch `2020` | `/archives/us-2020/`, `2020.` | `/us/dc/2020/` |
-| DC 2022 | 2022-03-23 | branch `2022` | `/archives/us-2022/`, `2022.` | `/us/dc/2022/` |
-| DC 2023 | 2023-01-19 | branch `2023` | `/archives/us-2023/`, `2023.` | `/us/dc/2023/` |
-| DC 2024 | 2024-01-11 | branch `2024` | `/archives/us-2024/`, `2024.` | `/us/dc/2024/` |
-| DC 2025 | 2025-01-09 | **no page existed** | `/archives/us-2025/`, `us-2025.` | `/us/dc/2025/` |
-| Critical Effect 2025 | 2025-06-12 to 13 | branch `US-2025` (page says 2024 by mistake) | `/archives/us-2025-critical-effect/`, `us-2025./critical-effect` | `/us/dc/2025-critical-effect/` |
+| DC, January 2017 | 2017-01-13 | public tweets | none | no page |
+| DC, October 2017 (BSides DC) | 2017-10-06 | public tweets | none | no page |
+| DC 2018 | 2018-01-19 | public tweets | none | no page |
+| DC 2019 | to confirm, probably January | the maintainer; a public tweet from 2019-01-11 says it was going ahead | none | no page |
+| DC 2020 | 2020-01-30 | branch `2020` | `/archives/us-2020/`, `2020.` | stays at `/archives/us-2020/` |
+| DC 2022 | 2022-03-23 | branch `2022` | `/archives/us-2022/`, `2022.` | stays at `/archives/us-2022/` |
+| DC 2023 | 2023-01-19 | branch `2023` | `/archives/us-2023/`, `2023.` | stays at `/archives/us-2023/` |
+| DC 2024 | 2024-01-11 | branch `2024` | `/archives/us-2024/`, `2024.` | stays at `/archives/us-2024/` |
+| DC 2025 | 2025-01-09 | **no page existed** | `/archives/us-2025/`, `us-2025.` | stays at `/archives/us-2025/` |
+| Critical Effect 2025 | 2025-06-12 to 13 | branch `US-2025` (page says 2024 by mistake) | `/archives/us-2025-critical-effect/`, `us-2025./critical-effect` | stays at `/archives/us-2025-critical-effect/` |
 | DC 2026 | 2026-06-16 | main branch | `/us-2026/`, `/archives/us-2026/`, `us-2026.` | `/us/dc/2026/` |
-| London 2024 | 2024-12-13 | branch `uk-2024` | `/archives/uk-2024/`, `uk-2024.` | `/uk/2024/` |
-| London 2025 | 2025-12-12 | branch `uk-2025` | `/archives/uk-2025/`, `uk-2025.` | `/uk/2025/` |
+| London 2024 | 2024-12-13 | branch `uk-2024` | `/archives/uk-2024/`, `uk-2024.` | stays at `/archives/uk-2024/` |
+| London 2025 | 2025-12-12 | branch `uk-2025` | `/archives/uk-2025/`, `uk-2025.` | stays at `/archives/uk-2025/` |
 | London 2026 | 2026-12-11 | main branch | `/uk/` (becomes the series page) | `/uk/2026/` |
-| Ottawa 2025 | 2025-11-20 to 21 | branch `ca-2025` | `/archives/ca-2025/`, `ca-2025.` | `/ca/2025/` |
+| Ottawa 2025 | 2025-11-20 to 21 | branch `ca-2025` | `/archives/ca-2025/`, `ca-2025.` | stays at `/archives/ca-2025/` |
 | Den Haag 2026 | 2026-05-08 | main branch | `/netherlands/`, `/archives/nl-2026/`, `nl-2026.` | `/nl/2026/` |
 | Colorado 2026 | 2026-02-10 | main branch | `/colorado-2026/` | `/us/co/2026/` |
 
@@ -302,40 +302,18 @@ One place at a time. Each finished place is live and complete, so we can pause
 between them.
 
 ### Task 3.1: Bring the older events into the new format
-**Priority:** Medium
-**Effort:** under 30 minutes for all thirteen pages
-**Status:** London built (2026-12-28). Ottawa and DC to do
-**Files:** `uk/2024/`, `uk/2025/`, `ca/2025/`, `us/dc/2017/` to `us/dc/2025-critical-effect/`, `_redirects`
+**Status:** Dropped (2026-12-28). The maintainer wants the archive to show how the
+design has changed over the years, and rebuilding old pages is extra work. Older
+events stay as their original sites, opened from `/archives/...`. London 2024 and 2025
+were rebuilt briefly and are being put back. No pages for the 2017 to 2019 tours.
 
-**Description:**
-Copy each page's wording as it was, dropping only leftover sample text, dead
-sign-up forms and Twitter widgets. Write short pages for the four early tours and
-DC 2025. Order: London, Ottawa, DC. After each place,
-redirect its `/archives/...` addresses and remove them from `_data/archives.yml`.
-
-**Verification:**
-- You compare each new page with the old one before it goes live.
-- Old `/archives/...` addresses land on the right page.
+Before the next redesign, the 2026 events need the same treatment: keep a copy of each
+as it looks now and point `_data/archives.yml` at it. DC and Den Haag already have
+copies (branches `us-2026` and `nl-2026`). London and Colorado don't yet.
 
 ### Task 3.2: Redirect the year addresses
-**Priority:** Medium
-**Effort:** a few minutes per address
-**Status:** Todo
-**Files:** a new `netlify.toml` on each of the ten archive branches
-
-**Description:**
-Label each archive branch with a permanent tag first, so the original can always
-be recovered. Then add one small file that sends every visitor to the new page.
-Start with `uk-2024` only. Do the other nine once that one works.
-
-This changes ten branches outside the main site, so it needs your explicit OK.
-The branches must stay in place for the redirects to keep working, but nobody
-has to edit them again.
-
-**Verification:**
-- `uk-2024.hackersonthehill.org/uk` lands on `/uk/2024/`.
-- `us-2025.hackersonthehill.org/critical-effect` lands on
-  `/us/dc/2025-critical-effect/`.
+**Status:** Dropped (2026-12-28). The ten archive branches are the archive. Leave them
+as they are.
 
 ### Stage 4: Tidy up
 
@@ -343,7 +321,7 @@ has to edit them again.
 **Priority:** Medium
 **Effort:** a few minutes
 **Status:** Todo
-**Files:** `_data/events/`, `_data/archives.yml`, `_data/regions.yml`, `archives/`, `_layouts/archive.html`, `_layouts/region-redirect.html`, `_includes/archive-banner.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`, `docs/templates/`
+**Files:** `_data/events/`, `_data/regions.yml`, `_layouts/region-redirect.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`, `docs/templates/`
 
 **Description:**
 Delete the old files once nothing uses them. Propose a separate list of unused
@@ -397,7 +375,6 @@ Not part of this plan:
 
 - [x] Plan reviewed and approved by the site maintainer (Stage 1 to start)
 - [x] New addresses agreed (`/uk/2025/`, not `/events/uk/2025/`)
-- [ ] Changes to the ten archive branches approved (Task 3.2)
 - [ ] Branch deletions approved (Task 4.1)
 
 ## Revision log
@@ -413,3 +390,6 @@ Not part of this plan:
   tour, and left out a private 2018 one, after the maintainer's answers.
 - 2026-12-28: Editing guide live. London 2024 and 2025 built, each with its own logo
   from that year.
+- 2026-12-28: The maintainer turned down rebuilding older events, so Stage 3 is dropped
+  and the London 2024 and 2025 originals go back. Every wording change made since
+  Stage 1 was listed for the maintainer, and `CLAUDE.md` now says to ask first.

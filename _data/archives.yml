@@ -1,7 +1,15 @@
-# Older events whose pages haven't moved into folders yet.
+# Older events, shown exactly as their sites looked at the time.
 # They appear in the Archive menu and on the page for their place.
-# When an event gets its own folder, delete its entry here.
+# Each one opens the original site, kept in its own branch. Don't rebuild or restyle them.
 items:
+  - series: /uk/
+    title: Hackers in the House
+    date: 2025-12-12
+    url: /archives/uk-2025/
+  - series: /uk/
+    title: Hackers in the House
+    date: 2024-12-13
+    url: /archives/uk-2024/
   - series: /us/dc/
     title: Hackers on the Hill at Critical Effect
     date: 2025-06-12

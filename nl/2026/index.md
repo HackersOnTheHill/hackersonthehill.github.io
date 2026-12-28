@@ -2,6 +2,7 @@
 layout: event
 title: Hackers at the Hof
 date: 2026-05-08
+city: Den Haag, Nederland
 summary: Eerlijke, Technische beleidsdiscussies tussen cybersecurity onderzoekers en beleidsambtenaren in Nederland.
 register: https://tally.so/r/LZdqRO
 register_label: Inschrijven

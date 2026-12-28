@@ -2,7 +2,7 @@
 layout: series
 title: Hackers at the Hof
 place: Nederland
-city: Den Haag, Nederland
+city: Den Haag
 detail: Johan de Witthuis
 logo: /assets/img/hath-nl-2026_lightmode.svg
 logo_dark: /assets/img/hath-nl-2026_darkmode.svg
