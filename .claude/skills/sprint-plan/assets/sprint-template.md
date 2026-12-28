@@ -30,7 +30,7 @@ Helps future readers and Claude make trade-offs that serve the mission.)*
 
 ## Definition of good
 
-*(Measurable criteria. For content sprints: page live at /<region>/, nav
+*(Measurable criteria. For content sprints: page live at /<place>/<year>/, nav
 entry present, banner launches on agreed date, registration link works.
 For infrastructure sprints: Lighthouse score, WCAG level, specific task
 flow, page weight, etc.)*

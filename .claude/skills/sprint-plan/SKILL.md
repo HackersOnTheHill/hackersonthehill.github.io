@@ -38,7 +38,7 @@ ones that matter for a small volunteer-run site.
 Every commit should leave hackersonthehill.github.io in a state where
 you could hand the URL to a congressional staffer without blushing. No
 menu link pointing at a page that doesn't exist yet. No event card
-showing a date that was just deleted from the data file. No
+showing a date that was just deleted from the event's page. No
 registration button that leads to a 404.
 
 If a change has to land in stages — for example, building a new event
@@ -164,10 +164,9 @@ Parse `mode=`:
   container — I can preview the site and run any checks I need."* Proceed.
 - `mode=host-docker` → host has Docker. Tell the user: *"I'll use
   `docker-compose up` for previewing changes at http://localhost:4000."*
-  If `compose_file=no`, also say: *"Note: the repo references
-  `docker-compose.yml` in the README but I don't see one checked in. I
-  can scaffold a minimal one using the `jekyll/jekyll:latest` image
-  that `.github/copilot-instructions.md` recommends — want me to?"*
+  If `compose_file=no`, say instead: *"This repo doesn't include a
+  `docker-compose.yml`, so we'll check changes on the preview Netlify
+  makes for each pull request."*
 - `mode=limited` → **warn explicitly** and use `AskUserQuestion` to
   decide next step. Script:
 
@@ -212,8 +211,8 @@ wait for confirmation or corrections before moving to Phase 3.
 
 Before drafting, explore the codebase to ground the plan in actual
 patterns and file paths. For content sprints, look at one existing
-event (e.g., `_data/events/colorado-2026.yml` + `colorado.md`) as a
-model. For infrastructure sprints, read the relevant files in
+event (e.g., `uk/2026/index.md`) as a model, and follow the steps in
+`EDITING.md`. For infrastructure sprints, read the relevant files in
 `_layouts/` / `_includes/` / `assets/` first.
 
 For open-ended research across the repo, use the `Explore` subagent

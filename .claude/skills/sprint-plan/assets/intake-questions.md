@@ -30,17 +30,18 @@ or Liquid. If they don't know an answer, note it as "TBD" in the plan
 rather than blocking on it.
 
 1. **Which location and year?** (e.g., "Colorado 2026", "Netherlands 2026")
-   — drives `event_key`, the `.md` filename, and the archive branch name.
+   — drives the page's folder, which is also its web address
+   (e.g., `us/co/2026/`, `nl/2026/`).
 2. **Event date, venue, and registration URL?** Any of these can be TBD.
 3. **Short description + any speakers or partners to highlight?** Roughly
    one paragraph for the event hero; full agenda can come later.
 4. **What visibility surfaces does this need?**
    - Banner at the top of the homepage? (y/n + launch date)
    - Info-bar entry on the homepage? (y/n)
-   - Nav / menu entry? (y/n)
-   - A card in the Events grid? (y/n)
-5. **Existing archive to link?** — e.g., last year's event on the same
-   site, or a brand-new location with nothing to link yet.
+   - (The menu entry and homepage card appear by themselves. To keep an
+     event hidden until it's ready, use `published: false`.)
+5. **Is this a new place?** — if there's no folder for it yet, it needs a
+   place page first (see "Add a place" in `EDITING.md`).
 6. **Hard deadline and owner?** — launch-by date (for the page going
    live) and who signs off on final content.
 

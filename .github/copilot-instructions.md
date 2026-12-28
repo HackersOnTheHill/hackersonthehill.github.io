@@ -14,9 +14,10 @@ Purpose: Make LLM designers/developers productive in this Jekyll static-site rep
 - When asked to provide recommendations, suggestions, or guidance, draw from common patterns in sites with the same simple, modern, clean, minimal aesthetic.
 
 ## Run/Test
-- Preferred: `docker-compose up` → http://localhost:4000 (uses `jekyll/jekyll:latest`).
+- Open a pull request: Netlify builds it and comments with a preview link.
+- `docker-compose up` → http://localhost:4000 works only for people with their own `docker-compose.yml`, which is deliberately not in the repo.
 - Never: `bundle exec jekyll serve --livereload --host 0.0.0.0`.
-- Netlify auto-deploys on push to main and branches.
+- Netlify publishes `master`.
 
 ## Layout & spacing patterns
 - Fixed header (~50px). Sections start below it; banners use margin-top to clear header.
@@ -26,30 +27,33 @@ Purpose: Make LLM designers/developers productive in this Jekyll static-site rep
 - Icon sizing: 48px for Problem/What We Do icons; color inherits `--accent-primary`.
 
 ## Components
-- Banners: `_includes/2026_banner.html` included in index; sticky fade handled in JS. Info bar in index shares styling.
+- Banners: `_includes/event-banner.html`, included in index, with its words in `_data/banners.yml`; sticky fade handled in JS. Info bar in index shares styling.
 - About/Problem: icon grids (no cards) with centered headings.
-- Events: `.location-card` (12px radius, light shadow, accent top rule). Denver card links to interest form.
-- Navbar: `_includes/navbar.html`; fixed header.
+- Events: `.location-card` (12px radius, light shadow, accent top rule). `_includes/event-cards.html` builds the cards from the event folders.
+- Navbar: `_includes/navbar.html`; fixed header. The Upcoming and Archive menus build themselves from the event folders.
 
-## CSS conventions (assets/css/index_style.css)
+## CSS conventions (assets/css/main.css)
 - Use defined variables only (`--accent-primary`, `--accent-secondary`, `--bg-secondary`, etc.).
 - Border radius: 8px controls, 12px cards; transitions 0.2s micro, 0.3s standard.
 - Links: underlined by default; thicker on hover/focus. Buttons/cards handle lift/shadow; don’t add new hover systems.
 - Vendor assets: self-hosted in `assets/vendor/`; Font Awesome glyphs embedded in CSS. Don’t edit vendor files unless updating.
 
 ## JS conventions (assets/js/main.js)
-- Only: AOS init, banner pause when modal open, theme toggle, banner sticky fade. Do not reintroduce template behaviors (nav scroll state, gallery sliders, ticket modals).
+- Only: AOS init, banner pause when modal open, theme toggle, banner sticky fade, marking past events by the visitor's date. Do not reintroduce template behaviors (nav scroll state, gallery sliders, ticket modals).
 
 ## Content/data
-- Main page: `index.md` with `layout: index`.
-- Event metadata: `_data/` (e.g., `_data/event.yml`); landing cards are hardcoded in `_layouts/index.html`.
-- Announcement copy: `_includes/2026_banner.html`; head/meta in `_includes/head.html`.
+- Main page: `index.md` with `layout: index`; its questions are in `_data/pages/index.yml`.
+- Events: one page each, in a folder for place and year (`uk/2026/index.md`, `us/dc/2026/index.md`), with `layout: event`. All the details are at the top of the page; photos sit beside it. Don't put event details in `_data/`.
+- Places: `layout: series` (`uk/index.md`). The list of events builds itself.
+- `_plugins/check.rb` stops the build if it finds a mistake. If you add a setting that every page needs, add it there too.
+- Head/meta: `_includes/head.html`.
 
 ## Workflows to remember
-- Add a new event page: copy an existing `.md` + layout from `_layouts/`, update front matter (`layout`, `title`, `permalink`), update dates/location in layout and `_data/event.yml`, test locally.
-- Archive an event: branch named `{location}-{year}` (e.g., `uk-2024`); Netlify publishes to subdomain (e.g., uk-2024.hackersonthehill.org).
-- Add/adjust banner: create/update include, use `.event-banner` class; ensure margin-top clears fixed header.
-- Add icon: define glyph in the Font Awesome section of `index_style.css` (`.fa-name::before { content: "\fXXX"; }`).
+- Add or change an event, photo or place: follow `EDITING.md`.
+- Archive an event: nothing to do. Past events stay at the same address, and the menus and cards update themselves. Don't create a branch for it.
+- Move a page: add the old address to `_redirects`.
+- Add/adjust banner: edit `_data/banners.yml`; ensure margin-top clears fixed header.
+- Add icon: define glyph in the Font Awesome section of `main.css` (`.fa-name::before { content: "\fXXX"; }`).
 - Images: add `width`/`height` and `loading="lazy"` to non-critical images; keep `CNAME`.
 
 ## Common gotchas
@@ -58,4 +62,4 @@ Purpose: Make LLM designers/developers productive in this Jekyll static-site rep
 - CORS in Docker: self-host assets instead of CDN if issues appear.
 - Don’t remove `CNAME`; don’t pin Ruby differently without updating docker image/compose.
 
-If something seems new, propose the minimal option and reuse recent patterns in `_layouts/index.html` and `assets/css/index_style.css`.***
+If something seems new, propose the minimal option and reuse recent patterns in `_layouts/index.html` and `assets/css/main.css`.
