@@ -64,8 +64,8 @@ Most edits here are one of two shapes:
   `us/dc/2026/index.md`. Places use two-letter codes, in lowercase. `EDITING.md`
   has the steps for changing a page and adding an event, photo or place. The
   menus, homepage cards and place pages (such as `uk/index.md`) build
-  themselves from those folders. `_data/events/` is no longer used. Older
-  events are listed in `_data/archives.yml` and open their original sites.
+  themselves from those folders. Older events are listed in
+  `_data/archives.yml` and open their original sites.
 - **Infrastructure** — site-wide structure, layouts, CSS, JS, data
   model, analytics, build. Usually driven by the maintainer. Touches
   `_layouts/`, `_includes/`, `assets/`, `_config.yml`, `docs/`,

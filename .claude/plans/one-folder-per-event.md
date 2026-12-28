@@ -320,8 +320,8 @@ as they are.
 ### Task 4.1: Remove what this replaced
 **Priority:** Medium
 **Effort:** a few minutes
-**Status:** Todo
-**Files:** `_data/events/`, `_data/regions.yml`, `_layouts/region-redirect.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`, `docs/templates/`
+**Status:** Files removed (2026-12-28). Branches still to decide
+**Files:** `_data/events/`, `_data/regions.yml`, `_layouts/region-redirect.html`, `_includes/event-location.html`, `_includes/event-schedule.html`, `_includes/event-faq.html`, `_includes/about.html`, `docs/templates/`
 
 **Description:**
 Delete the old files once nothing uses them. Propose a separate list of unused
@@ -329,7 +329,7 @@ branches (`2026-beta`, `2026-staging`, `staging`, `2026-nl`) for you to approve
 before any are deleted.
 
 **Verification:**
-- The site builds and passes the link check with the files gone.
+- The site builds with the files gone, and every built page is identical to before.
 
 ### Task 4.2: One-page editing guide
 **Priority:** High
@@ -393,3 +393,5 @@ Not part of this plan:
 - 2026-12-28: The maintainer turned down rebuilding older events, so Stage 3 is dropped
   and the London 2024 and 2025 originals go back. Every wording change made since
   Stage 1 was listed for the maintainer, and `CLAUDE.md` now says to ask first.
+- 2026-12-28: Removed the old event files and page pieces that nothing uses. No change to
+  any page on the site.
