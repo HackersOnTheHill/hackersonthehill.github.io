@@ -9,6 +9,20 @@ venue: State Services Building
 address: 1525 Sherman St, Denver, CO 80203
 ---
 
+## How It Went
+
+![The Colorado House chamber seen from the gallery, with rows of desks and a brass chandelier](chamber.jpg)
+
+This was our first state-level Hackers on the Hill, and it was great. We met with members during a hectic legislative session. They graciously made time for us and kept the conversations going, both on the day and over email afterward.
+
+Representative Brianna Titone stopped by our happy hour and did an impromptu Q&A session. Later that week, we held a panel discussion about the event at [Wild West Hackin' Fest @ Mile High](https://wildwesthackinfest.com/wild-west-hackin-fest-mile-high-2026/).
+
+Thanks to Andrew Brandt for helping organize, and to all of the volunteers who jumped in to make it happen.
+
+![The gold dome of the Colorado State Capitol](dome.jpg)
+![Hackers on the Hill Colorado stickers on a table](stickers.jpg)
+{: .photo-grid}
+
 ## Location
 
 The plenary meets in the ground floor conference room. The building is just across E. Colfax from the north side of the Capitol. Enter through the security entrance on the ground level at Colfax and Sherman.

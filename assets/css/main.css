@@ -2524,6 +2524,25 @@ button.location-card {
   border-radius: 8px;
 }
 
+/* Several photos in a row on an event page: pairs on a computer, one column on a phone. */
+.event-about-content .photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.event-about-content .photo-grid img {
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 575px) {
+  .event-about-content .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* The Archive menu lists every event, so let it scroll on short screens. */
 .navbar .dropdown-menu {
   max-height: calc(100vh - 80px);

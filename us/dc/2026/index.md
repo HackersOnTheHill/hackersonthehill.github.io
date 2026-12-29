@@ -11,6 +11,22 @@ address: East Capitol St NE & First St SE, Washington, DC 20004
 map: US Capitol Washington DC
 ---
 
+## How It Went
+
+![About 50 people behind the dais of a Senate hearing room, many smiling and some waving](group.jpg)
+
+More than 100 people took part in the 2026 event, over a third of them were first time Hackers on the Hill participants. Several groups briefed Congressional offices, and we had a great turnout at the happy hour.
+
+The mock Senate hearing was a hit, "Warning Signs: Advanced AI Impacts to Critical Infrastructure," managing to balance the serious topic with humor. Thanks to our witnesses, Josh Corman, Casey Ellis, Donald McFarlane, Marc Rogers, and Dr. Emma Stewart, and to our senators for the day, Danielle Brown, Nick Leiserson, Jeff Rothblum, and Maurice Turner. Special thanks to Emily Park, who came up with the idea, set everything up, and ran the show.
+
+The Cyber Policy Shark Tank at Critical Effect later that week was a hit too. Two of the finalists ended up working together on a new project that supports water facilities across the country.
+
+![Five witnesses at the mock hearing standing with their right hands raised](oath.jpg)
+![Two witnesses at the mock hearing, one speaking and one listening](panel.jpg)
+![Four people playing senators, one speaking into a microphone](speaker.jpg)
+![Two witnesses at the mock hearing, one laughing](laugh.jpg)
+{: .photo-grid}
+
 ## About This Event
 
 Hackers on the Hill DC is back for 2026, with an (almost) all new format. This ain't your grandparents' Hackers on the Hill. 

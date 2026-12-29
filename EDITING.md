@@ -63,6 +63,15 @@ itself. You only need to add a few lines about how it went, and a photo if you h
    ![About 40 people on the steps of a stone building](group.jpg)
    ```
 
+To show several photos in pairs, put their lines together with no gaps and add
+`{: .photo-grid}` right below. They look best cropped to the same shape:
+
+```
+![The gold dome of the Colorado State Capitol](dome.jpg)
+![Hackers on the Hill Colorado stickers on a table](stickers.jpg)
+{: .photo-grid}
+```
+
 ## Older events
 
 Events up to 2025 show the site exactly as it looked that year. Each one is saved in a
