@@ -22,6 +22,9 @@ description: Pitch your policy idea. Defend it to the people who can make it hap
       <div class="col-12 col-lg-9">
         <h2>What is it?</h2>
         <p>In the Cyber Policy Shark Tank, cyber policy innovators pitch solutions to Congressional staffers who have the tools, influence, and track record for putting ideas into action. From legislation and hearings to informal outreach, public statements, and letters, the potential policy actions are as diverse as the challenges they aim to address. With the opportunity to gain not only support but also strategic partnerships and guidance, participants can showcase their knowledge of Legislative levers of power, passion, and ingenuity while taking proactive, positive steps to address some of the most challenging global issues today.</p>
+        <div class="ratio ratio-16x9 mt-4">
+          <iframe src="https://www.youtube-nocookie.com/embed/gC0UeaEYm8Y" title="Cyber Policy Shark Tank 2025 video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
