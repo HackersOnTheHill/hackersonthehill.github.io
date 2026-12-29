@@ -5,7 +5,7 @@ date: 2026-06-16
 summary: Cybersecurity researchers and Congressional staff, in the same room, making policy smarter together.
 register: https://forms.gle/5miohB6NoPCL64Te7
 second_label: Cyber Policy Shark Tank
-second_link: https://forms.gle/NVQcZ376SutUUWeB7
+second_link: /cyber-policy-shark-tank/
 venue: US Capitol
 address: East Capitol St NE & First St SE, Washington, DC 20004
 map: US Capitol Washington DC
@@ -31,7 +31,7 @@ The Cyber Policy Shark Tank at Critical Effect later that week was a hit too. Tw
 
 Hackers on the Hill DC is back for 2026, with an (almost) all new format. This ain't your grandparents' Hackers on the Hill. 
 
-Building off the [Cyber Policy Shark Tank](/cyber-policy-shark-tank) ([Submit your idea!](https://forms.gle/M5WcMdFQT5LyT4V79)) experiments we did last year, we're coming back to [Critical Effect 2026](https://securityandtechnology.org/event/critical-effect-2026/) (June 17-18) as the closing session.
+Building off the [Cyber Policy Shark Tank](/cyber-policy-shark-tank) experiments we did last year, we're coming back to [Critical Effect 2026](https://securityandtechnology.org/event/critical-effect-2026/) (June 17-18) as the closing session.
 
 We're continuing the Congressional briefings, giving cybersecurity researchers the opportunity to engage with Congressional staffers in small, candid sessions, led by a Hacker Ambassador.
 
@@ -63,13 +63,13 @@ Small-group meetings with Congressional offices around the Capitol. Something ne
 
 ### TBD | Happy Hour | TBD
 
-Researchers pitch cybersecurity policy solutions to a panel of current and former Congressional staffers. The final round is the closing session of [Critical Effect 2026](https://securityandtechnology.org/event/critical-effect-2026/) (June 17-18). [Sign up for Cyber Policy Shark Tank](https://forms.gle/NVQcZ376SutUUWeB7).
+Researchers pitch cybersecurity policy solutions to a panel of current and former Congressional staffers. The final round is the closing session of [Critical Effect 2026](https://securityandtechnology.org/event/critical-effect-2026/) (June 17-18). [Get Notified](#newsletterModal) about the next Cyber Policy Shark Tank.
 
 ## FAQ
 
 ### How do I register?
 
-[Register for the main session here](https://forms.gle/5miohB6NoPCL64Te7). If you'd like to participate in the Cyber Policy Shark Tank, [sign up separately here](https://forms.gle/NVQcZ376SutUUWeB7).
+**Registration for the June 2026 event is closed.** [Join our notification list](#newsletterModal) to hear about the next one.
 
 ### What happens after I register?
 
