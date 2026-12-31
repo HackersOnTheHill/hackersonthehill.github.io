@@ -18,6 +18,9 @@ faq:
       Hackers on the Hill, as a whole, is run by volunteers from the <a href="https://iamthecavalry.org" target="_blank" rel="noopener">I Am The Cavalry</a> initiative - a group of dedicated individuals from the cybersecurity researcher community. Our goal is to share key resources for cybersecurity knowledge, broker connections to the community's expertise, and improve understanding among policymakers and technologists.
 
       Each location is run by locals who organize and manage their specific events to best serve their communities.
+  - question: Who pays for this?
+    answer: |
+      We're self-funded. Everyone pays their own way, and we don't take corporate sponsorship. The government groups we meet with host us, graciously providing space (and sometimes even lunch!).
   - question: Who are these events for?
     answer: |
       Hackers on the Hill is for cybersecurity researchers and practitioners who want to inform policy with real-world experience. We also welcome policy-adjacent technologists who can contribute to technical discussions. Depending on space, we may also be able to open some events to a broader audience. This is a non-commercial event with a no-shilling policy.
